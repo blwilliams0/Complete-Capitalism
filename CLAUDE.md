@@ -1,6 +1,6 @@
 # Complete Capitalism: guide for Claude Code
 
-A dark, satirical corporate strategy game. You run a mid-sized company in one lawless city and try to reach a $1T market cap (or buy the city) against three AI firms, while keeping the city from rioting. The owner is Blake, a business/accounting student who designs the game and knows a little Python and C++. Explain code changes in plain language.
+A dark, satirical corporate strategy game. You run a mid-sized company in one lawless city and try to reach a $1T market cap (or buy the city) against three AI firms, while keeping the city from rioting. Blake is the designer and owns all design decisions. Explain code changes in plain language, focused on their effect on gameplay and the numbers.
 
 ## What's here
 
@@ -13,7 +13,7 @@ A dark, satirical corporate strategy game. You run a mid-sized company in one la
 | `tools/harness.js` | Loads `index.html`'s game script into Node with a stubbed DOM. |
 | `tools/smoke.js` | Regression test (`npm test`). Run after every change. |
 | `tools/sim.js` | Balance simulator (`npm run sim`). All-AI games; prints the metrics the roadmap targets. |
-| `tools/qr.py` | Dependency-free QR encoder (byte mode, version 4-M) for flyers. |
+| `tools/qr.py` | QR encoder written from scratch (byte mode, version 4-M) for flyers. Pillow is used only for the PNG output. |
 | `tools/art/` | Standalone copies of the portrait renderer and skyline painter (also inlined in `index.html`). |
 | `marketing/` | Flyer assets: QR code, skyline, portrait renders. |
 
@@ -66,10 +66,10 @@ Preview locally with `npm run serve`, then open http://localhost:8080. WebGL por
 
 ## Publishing
 
-The live game is the claude.ai artifact https://claude.ai/artifact/BmZumdkt7h9TjwuTs4wvdi (private until Blake shares it). To update it, Blake gives the new `index.html` to Claude in the claude.ai Project "test" and asks to republish. That keeps the same link, so printed QR codes keep working. Never change the artifact's URL.
+The playtest build is hosted as a claude.ai artifact and republished in place from the updated `index.html`, so its link (and the printed QR codes that point to it) never changes. Never change the artifact's URL.
 
 ## Working with Blake
 
-- He makes the design calls. You do the math and the balancing, and show him the numbers.
+- Blake makes the design calls. You do the math and the balancing, and show the numbers.
 - Propose, don't surprise: for any rule change not in the roadmap, ask first.
-- Keep explanations short and concrete. He reads diffs as an accountant, not as an engineer.
+- Keep explanations short and concrete: what changed, why, and its effect on the numbers.
