@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complete Capitalism</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a glass war-room console floating over a painted night city. Hero skyline on top, active phase left, balance sheets right. */
+:root{
+  --ink:#141629;
+  --ink2:#1b1e36;
+  --panel:rgba(34,38,66,.78);
+  --panel2:rgba(48,53,88,.72);
+  --line:rgba(160,170,230,.16);
+  --text:#e9ebf7;
+  --dim:#a3a8c8;
+  --hot:#ff6b9a;
+  --good:#6fe0b0;
+  --warn:#ffc36b;
+  --neon:#5ee0d3;
+  --c0:#5ee0d3; --c1:#ffc36b; --c2:#b59bff; --c3:#ff6b9a;
+  --display:'Oxanium','Arial Narrow',sans-serif;
+  --body:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --r:14px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--text);font-family:var(--body);font-size:15.5px;line-height:1.45}
+body{background:radial-gradient(1200px 600px at 15% -10%,rgba(255,107,154,.20),transparent 60%),radial-gradient(1000px 600px at 100% 0%,rgba(94,224,211,.16),transparent 55%),linear-gradient(180deg,#191b33 0%,#141629 40%,#101223 100%);background-attachment:fixed;min-height:100%}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+.wrap{max-width:1220px;margin:0 auto;padding:16px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.dim{color:var(--dim)}
+.c0{color:var(--c0)}.c1{color:var(--c1)}.c2{color:var(--c2)}.c3{color:var(--c3)}
+.bg0{background:var(--c0)}.bg1{background:var(--c1)}.bg2{background:var(--c2)}.bg3{background:var(--c3)}
+:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:4px 2px 14px}
+.wordmark{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.wordmark span{background:linear-gradient(90deg,var(--hot),#ffb36b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--dim)}
+
+.btn{background:rgba(255,255,255,.06);border:1px solid var(--line);padding:8px 14px;font-family:var(--body);font-weight:600;font-size:13.5px;letter-spacing:.02em;cursor:pointer;border-radius:10px;transition:background .15s,border-color .15s,transform .15s}
+.btn:hover:not(:disabled){background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.28)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn.go{background:linear-gradient(135deg,#6ff0e2,#3fb6e8);color:#0b1426;border-color:transparent;box-shadow:0 6px 18px -8px rgba(94,224,211,.8)}
+.btn.go:hover:not(:disabled){background:linear-gradient(135deg,#8ff6eb,#5cc4ef)}
+.btn.hot{background:linear-gradient(135deg,#ff7aa4,#ff5f6d);border-color:transparent;color:#fff;box-shadow:0 6px 18px -8px rgba(255,107,154,.8)}
+.btn.sm{padding:5px 10px;font-size:12.5px;border-radius:8px}
+
+.panel,.gauge{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-width:0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 40px -24px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.05)}
+.panel h2{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:.03em;text-transform:uppercase;margin-bottom:4px}
+.panel h3{font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:16px 0 8px}
+.lede{color:var(--dim);margin:0 0 10px;max-width:64ch}
+.note{font-size:13.5px;color:var(--dim)}
+
+/* gauge + skyline */
+.gauge{margin:0 0 14px;padding:0;overflow:hidden}
+.skywrap{position:relative;height:170px;overflow:hidden;border-bottom:1px solid var(--line)}
+.skywrap img,.skywrap .sky{display:block;width:100%;height:100%;object-fit:cover}
+.skywrap::after{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(180deg,transparent,rgba(20,22,41,.85))}
+.skycap{position:absolute;left:16px;bottom:12px;z-index:1;font-family:var(--display);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.g-body{padding:14px 16px 16px}
+.g-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.g-title{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:.08em;text-transform:uppercase}
+.g-num{font-family:var(--mono);font-size:12.5px;color:var(--dim)}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.badge{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--dim)}
+.badge.hot{color:var(--hot);border-color:rgba(255,107,154,.4);background:rgba(255,107,154,.1)}
+.badge.warn{color:var(--warn);border-color:rgba(255,195,107,.4);background:rgba(255,195,107,.1)}
+.badge.good{color:var(--good);border-color:rgba(111,224,176,.4);background:rgba(111,224,176,.1)}
+.cells{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-bottom:18px}
+.cell{height:14px;border-radius:4px;background:rgba(255,255,255,.07);position:relative}
+.cell.on.z1{background:linear-gradient(90deg,#5ee0d3,#6fd0ef)}
+.cell.on.z2{background:linear-gradient(90deg,#ffd36b,#ffc36b)}
+.cell.on.z3{background:linear-gradient(90deg,#ffa36b,#ff8a6b)}
+.cell.on.z4{background:linear-gradient(90deg,#ff6b9a,#ff5f6d);box-shadow:0 0 12px rgba(255,107,154,.6)}
+.cell.trig{outline:1px dashed rgba(255,107,154,.7);outline-offset:2px}
+.cell.trig::after{content:"RIOT";position:absolute;top:20px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:10px;color:var(--hot);letter-spacing:.1em}
+
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.step{font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--dim)}
+.step.on{background:linear-gradient(135deg,#ff7aa4,#ff8a6b);color:#fff;border-color:transparent}
+.step.done{color:var(--text)}
+
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:880px){.grid{grid-template-columns:1fr}}
+.stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+.rows{display:flex;flex-direction:column}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.row:last-child{border-bottom:0}
+.row .v{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;font-size:13.5px}
+.pos{color:var(--good)}.neg{color:var(--hot)}
+
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.choice{background:var(--panel2);border:1px solid var(--line);padding:12px;text-align:left;cursor:pointer;border-radius:12px;transition:border-color .15s,transform .15s}
+.choice b{display:block;font-family:var(--display);font-size:17px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.choice span{font-size:13.5px;color:var(--dim)}
+.choice.sel{border-color:var(--hot);background:linear-gradient(160deg,rgba(255,107,154,.16),var(--panel2) 60%)}
+.choice:hover{border-color:rgba(255,255,255,.3)}
+
+/* market cards */
+.market{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+.slot{--tc:var(--dim);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:5px;min-width:0;position:relative;overflow:hidden}
+.slot::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--tc)}
+.slot.t-prop{--tc:#ffc36b}.slot.t-tech{--tc:#5ee0d3}.slot.t-energy{--tc:#ff9b5e}.slot.t-staff{--tc:#8ec5ff}.slot.t-mil{--tc:#ff6b9a}.slot.t-mkt{--tc:#b59bff}.slot.t-act{--tc:#ff5f6d}.slot.t-svc{--tc:#6fe0b0}
+.slot .tag{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tc)}
+.slot h4{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.02em;line-height:1.15}
+.slot .st{font-family:var(--mono);font-size:12px;color:var(--text);opacity:.85}
+.slot .bl{font-size:13px;color:var(--dim);margin:0}
+.slot .foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px;gap:8px}
+.slot .price{font-family:var(--mono);font-weight:600;font-size:15px}
+.slot .why{font-size:12px;color:var(--hot)}
+.slot.act{border-style:dashed}
+
+.firm{padding:10px 0;border-bottom:1px solid var(--line)}
+.firm:last-child{border-bottom:0}
+.firm .nm{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.firm .nm b{font-family:var(--display);font-size:17px;letter-spacing:.03em;text-transform:uppercase}
+.firm .sub,.sub{font-size:12.5px;color:var(--dim)}
+.firm.out{opacity:.45}
+.bar{height:6px;border-radius:999px;background:rgba(255,255,255,.07);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.stat{background:var(--panel2);padding:8px 10px;border-radius:10px;border:1px solid var(--line)}
+.stat small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.stat b{font-family:var(--mono);font-size:17px;font-weight:600}
+.asset{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.asset:last-child{border-bottom:0}
+.asset small{display:block;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.asset.off{opacity:.5}
+.pill{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--dim)}
+
+.log{max-height:340px;overflow:auto;font-size:13.5px}
+.log div{padding:4px 0;border-bottom:1px solid var(--line)}
+.log .r{font-family:var(--mono);color:var(--dim);margin-right:6px;font-size:11.5px}
+.log .warn{color:var(--warn)}.log .bad{color:var(--hot)}.log .good{color:var(--good)}
+
+.last{border-left:3px solid var(--neon);background:var(--panel);backdrop-filter:blur(10px);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:14.5px}
+.last p{margin:2px 0}
+.event{border:1px solid rgba(255,107,154,.35);background:linear-gradient(160deg,rgba(255,107,154,.12),rgba(48,53,88,.5) 60%);padding:14px;border-radius:12px;margin:10px 0}
+.event h3{margin:0 0 4px;color:var(--text);font-family:var(--display);font-size:20px;letter-spacing:.02em;text-transform:none}
+.event .tk{font-family:var(--mono);font-size:12px;color:var(--hot)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.footer-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
+
+.scrim{position:fixed;inset:0;background:rgba(8,9,20,.7);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:28px 14px;overflow:auto;z-index:20}
+.modal{background:rgba(34,38,66,.96);border:1px solid rgba(255,255,255,.14);border-radius:16px;max-width:580px;width:100%;padding:20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
+.modal h2{font-family:var(--display);font-weight:700;font-size:26px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:8px}
+.modal h3.mh{font-family:var(--display);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--neon);margin:14px 0 4px}
+.modal label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin:12px 0 4px}
+.modal select,.modal input[type=number],.field{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);padding:9px 10px;font:inherit;border-radius:10px}
+.modal .msg{margin-top:10px;padding:8px 12px;border-left:3px solid var(--warn);background:rgba(255,195,107,.08);border-radius:8px;font-size:14px}
+.modal ul{padding-left:18px;margin:6px 0}
+.modal li{margin:4px 0;font-size:14px}
+.survey{margin-top:18px;padding:16px;border-radius:12px;border:1px solid rgba(94,224,211,.35);background:linear-gradient(160deg,rgba(94,224,211,.10),rgba(48,53,88,.4) 60%)}
+.survey h3{margin-top:0!important;color:var(--neon)!important}
+.fbq{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+.fbopts{grid-template-columns:repeat(auto-fit,minmax(64px,1fr))!important}
+.fbopts .choice{padding:8px;text-align:center}
+.fbopts .choice b{margin:0;font-size:15px}
+textarea.field{resize:vertical;font:inherit}
+.target{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+
+/* portraits */
+.who{display:flex;gap:12px;align-items:center;min-width:0}
+.av3{flex:none;display:inline-block;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 8px 18px -10px rgba(0,0,0,.8);background:#262a48}
+.av3 img,.av3 svg{display:block;width:100%;height:100%}
+.av3.big{border-radius:16px}
+.facerow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.face{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;color:var(--dim);width:88px;text-align:center}
+
+/* setup hero */
+.hero{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:320px;display:flex;align-items:flex-end}
+.hero .heroimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,41,.05) 0%,rgba(20,22,41,.35) 45%,rgba(20,22,41,.92) 100%)}
+.hero-in{position:relative;z-index:1;padding:28px 24px}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(46px,9vw,92px);line-height:.92;letter-spacing:.02em;text-transform:uppercase;margin:6px 0 12px}
+.hero h1 span{background:linear-gradient(90deg,#ff7aa4,#ffb36b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#d8dcf5;margin:0}
+.hero .lede{font-size:17px;color:#eef0fb;max-width:58ch}
+.setup-grid{display:grid;gap:14px;margin-top:16px}
+.setup-grid label.l{display:block;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+
+.result h2{font-size:42px}
+.nwrow{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+@media (max-width:520px){.nwrow{grid-template-columns:100px 1fr 60px}.stats{grid-template-columns:repeat(2,1fr)}}
+.track{height:12px;border-radius:999px;background:rgba(255,255,255,.07);position:relative}
+.track i{display:block;height:100%;border-radius:999px}
+.track u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--hot)}
+@media (prefers-reduced-motion:no-preference){.track i,.bar i{transition:width .5s}.slot{transition:transform .15s,border-color .15s}.slot:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.22)}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+(function(){
+'use strict';
+
+/* ---------- constants ---------- */
+const MAXU=10, TRIG=10, MAXR=40, START_CASH=80, CROOK_MAX=30;
+const SLOTS=()=>Math.min(19,9+Math.floor((((G&&G.round)||1)-1)/2));
+const DIE=['','⚀','⚁','⚂','⚃','⚄','⚅'];
+const $=s=>document.querySelector(s);
+const R=n=>Math.floor(Math.random()*n);
+const d6=()=>R(6)+1;
+const sum=(a,fn)=>a.reduce((s,x)=>s+fn(x),0);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $m=n=>{const s=n<0?'−':'';n=Math.abs(n);
+  if(n>=1e6)return s+'$'+(+(n/1e6).toPrecision(3))+'T';
+  if(n>=1000)return s+'$'+(+(n/1000).toPrecision(3))+'B';
+  return s+'$'+Math.round(n)+'M';};
+const K=n=>n*G.U;
+const niceUnit=x=>{if(x<=1)return 1;const p=Math.pow(10,Math.floor(Math.log10(x)));const m=x/p;return (m<2?1:m<5?2:5)*p;};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+const STR={
+  marketing:{name:'Marketing',tag:'Control the story',brand:6,might:0,sec:1,ad:2,
+    desc:'Strong brand and extra ad power from day one. Investors pay a higher multiple for your story (+4 on the market-cap multiple). Burying bad news costs you less, and brand turns into more sales for you than for anyone else.'},
+  military:{name:'Military',tag:'Own the guns',brand:3,might:2,sec:2,ad:0,
+    desc:'Starts armed. Security assets are 20% cheaper and earn security-contract income, and Take It costs you 15% less Might. Reach Might 6 to impose Martial Law, then charge everyone else for it.'},
+  commercial:{name:'Commercial',tag:'Build the better business',brand:4,might:0,sec:1,ad:0,
+    desc:'Every income asset earns 5% more and technology is 15% cheaper. Light on defenses, so watch your neighbors.'}
+};
+
+const CAT={
+  store:{name:'Corner Store Chain',type:'prop',cost:8,inc:2},
+  ware:{name:'Warehouse District',type:'prop',cost:14,inc:3},
+  tower:{name:'Office Tower',type:'prop',cost:24,inc:5},
+  mall:{name:'Skyline Mall',type:'prop',cost:30,inc:7},
+  port:{name:'Harbor Terminal',type:'prop',cost:40,inc:9},
+  auto:{name:'Automation Suite',type:'tech',cost:20,inc:4,note:'Fewer workers, more margin.'},
+  engine:{name:'Predictive Pricing Engine',type:'tech',cost:32,inc:7,note:'Charges each citizen what they will bear.'},
+  cfo:{name:'Ruthless CFO',type:'staff',cost:10,inc:2,note:'Finds money in places that were not money before.'},
+  fixer:{name:'PR Fixer',type:'staff',cost:9,inc:1,shield:1,note:'Makes your scandals harder to prove.'},
+  guard:{name:'Security Contractors',type:'mil',cost:12,might:2,sec:1,upkeep:1,note:'Company logo on the vest.'},
+  battalion:{name:'Armed Response Battalion',type:'mil',cost:24,might:4,sec:1,upkeep:2,note:'Light armor, heavy contracts.'},
+  grid:{name:'Surveillance Grid',type:'mil',cost:14,sec:3,upkeep:1,note:'Raises Detection against assassins and saboteurs.'},
+  agency:{name:'Ad Agency',type:'mkt',cost:10,adp:1,inc:1,note:'Each campaign dollar stretches further.'},
+  influencer:{name:'Influencer Network',type:'mkt',cost:18,adp:2,note:'Ten thousand smiling strangers.'},
+  media:{name:'Media Holdings',type:'mkt',cost:30,adp:2,inc:2,shield:1,note:'You own the newsroom that covers you.'},
+  assassin:{name:'Assassin',type:'act',cost:14,note:'Strike a rival executive or a Crook boss. Outcome depends on the margin: clean, leaked, or botched.'},
+  sabotage:{name:'Sabotage Crew',type:'act',cost:10,note:'Knock a rival\'s best asset offline for two rounds.'},
+  raid:{name:'Raid Order',type:'act',cost:16,note:'Open military action. Might against Detection. Always makes the news.'},
+  police:{name:'Police Department',type:'svc',cost:38,might:2,sec:1,note:'Owner gets Might +2, Detection +1 and city contract income.'},
+  hospital:{name:'Hospital Network',type:'svc',cost:34,note:'Owner gets contract income and +1 brand every round. Failure cannot be hidden.'},
+  water:{name:'Water Utility',type:'svc',cost:30,note:'Owner gets contract income and pays 25% less to bury news. When the taps stop, so does the city.'}
+};
+const TYPE_LABEL={energy:'Energy',prop:'Property',tech:'Technology',staff:'Personnel',mil:'Security',mkt:'Marketing',act:'Action card',svc:'Public service'};
+Object.assign(CAT,{
+  /* Tier 2: Regional */
+  strip:{name:'Strip Mall Portfolio',type:'prop',cost:160,inc:48,tier:2},
+  block:{name:'Downtown Block',type:'prop',cost:320,inc:100,tier:2},
+  hub:{name:'Regional Logistics Hub',type:'prop',cost:600,inc:190,tier:2},
+  cloud:{name:'Cloud Services Startup',type:'tech',cost:260,inc:80,tier:2,note:'Acquired, rebranded, squeezed.'},
+  fintech:{name:'Fintech Payments Platform',type:'tech',cost:520,inc:165,tier:2,note:'A toll booth on every transaction.'},
+  lobby:{name:'Lobbying Firm',type:'staff',cost:200,inc:40,shield:1,tier:2,note:'Makes scandals shorter and laws longer.'},
+  cdo:{name:'Chief Data Officer',type:'staff',cost:240,inc:75,tier:2,note:'Knows what everyone wants before they do.'},
+  psf:{name:'Private Security Firm',type:'mil',cost:300,might:5,sec:2,upkeep:12,tier:2,note:'Ex-army, on retainer.'},
+  intel:{name:'Counter-Intel Bureau',type:'mil',cost:280,sec:6,upkeep:10,tier:2,note:'Reads the mail before the assassins do.'},
+  rmedia:{name:'Regional Media Group',type:'mkt',cost:300,adp:3,inc:45,tier:2,note:'Three papers and a morning show.'},
+  influ2:{name:'Influencer Empire',type:'mkt',cost:450,adp:4,tier:2,note:'Every opinion is sponsored.'},
+  /* Tier 3: Conglomerate */
+  hood:{name:'Entire Neighborhood',type:'prop',cost:8000,inc:3000,tier:3,note:'Zoning, tenants and all.'},
+  authority:{name:'Port Authority',type:'prop',cost:6000,inc:2300,tier:3,note:'Every container pays rent.'},
+  district:{name:'Skyline District',type:'prop',cost:12000,inc:4600,tier:3,note:'A skyline with your logo on it.'},
+  fab:{name:'Semiconductor Fab',type:'tech',cost:5000,inc:2000,tier:3,note:'The chokepoint of the century.'},
+  dcenter:{name:'Hyperscale Data Centers',type:'tech',cost:9000,inc:3600,tier:3,note:'Everyone\'s data, rented back to them.'},
+  refinery:{name:'Oil Refinery Complex',type:'energy',cost:6500,inc:2600,tier:3,note:'Smells like money.'},
+  fleet:{name:'Offshore Drilling Fleet',type:'energy',cost:10000,inc:4200,tier:3,note:'Beyond anyone\'s jurisdiction.'},
+  arms:{name:'Arms Contractor',type:'mil',cost:5500,inc:1800,might:6,sec:1,upkeep:250,tier:3,note:'Hardware that sells itself.'},
+  missile:{name:'Missile Systems Division',type:'mil',cost:9000,inc:3000,might:10,sec:2,upkeep:450,tier:3,note:'Defense is a growth industry.'},
+  adnet:{name:'Global Ad Network',type:'mkt',cost:6000,inc:1800,adp:5,tier:3,note:'Targets the thought, not the person.'},
+  platform:{name:'Social Platform',type:'mkt',cost:10000,inc:3500,adp:6,shield:1,tier:3,note:'You own the conversation.'},
+  capture:{name:'Regulatory Capture Team',type:'staff',cost:4500,inc:1700,shield:1,tier:3,note:'The regulators already work for you.'},
+  /* Tier 4: Megacorp */
+  ailab:{name:'Frontier AI Lab',type:'tech',cost:150000,inc:68000,tier:4,note:'Automates the people who automate the people.'},
+  planetary:{name:'Planetary Cloud',type:'tech',cost:100000,inc:46000,tier:4,note:'The internet, leased.'},
+  major:{name:'Global Oil Major',type:'energy',cost:250000,inc:115000,tier:4,note:'Governments are customers. Also shareholders.'},
+  fusion:{name:'Fusion Grid Holdings',type:'energy',cost:120000,inc:55000,tier:4,note:'The sun, on subscription.'},
+  empire:{name:'City-State Real Estate Empire',type:'prop',cost:200000,inc:90000,tier:4,note:'You do not rent a city. You own it.'},
+  prime:{name:'Aerospace & Defense Prime',type:'mil',cost:150000,inc:65000,might:16,sec:4,upkeep:3000,tier:4,note:'The only customer is every government.'},
+  autonomous:{name:'Autonomous Weapons Division',type:'mil',cost:90000,inc:36000,might:12,sec:3,upkeep:2000,tier:4,note:'Nobody to blame, nobody to bribe.'},
+  conglomerate:{name:'Planetary Media Conglomerate',type:'mkt',cost:120000,inc:52000,adp:8,shield:2,tier:4,note:'The news is whatever you say it is.'},
+  shadow:{name:'Shadow Government Liaison',type:'staff',cost:80000,inc:30000,shield:2,tier:4,note:'A phone number that always gets answered.'}
+});
+Object.assign(CAT,{
+  drones:{name:'Drone Patrol Fleet',type:'mil',cost:180,might:4,sec:2,upkeep:6,tier:2,note:'Eyes on every rooftop.'},
+  brigade:{name:'Private Army Brigade',type:'mil',cost:1500,might:9,sec:1,upkeep:110,tier:3,note:'A standing army with a quarterly report.'},
+  orbital:{name:'Orbital Surveillance Network',type:'mil',cost:60000,might:8,sec:8,upkeep:1400,tier:4,note:'Nothing in the city happens unseen.'}
+});
+Object.keys(CAT).forEach(k=>{if(!CAT[k].tier)CAT[k].tier=0;});
+['store','ware','tower','mall','port','auto','engine','cfo','fixer','guard','battalion','grid','agency','influencer','media'].forEach(k=>{CAT[k].tier=1;});
+const RECOST={strip:70,block:140,hub:260,cloud:120,fintech:220,lobby:90,cdo:110,psf:130,intel:120,rmedia:140,influ2:200,
+  capture:450,adnet:600,arms:700,refinery:900,authority:1200,fab:1400,missile:2500,dcenter:3000,fleet:4000,platform:4000,hood:6000,district:9000,
+  shadow:20000,autonomous:40000,conglomerate:55000,planetary:60000,fusion:80000,prime:100000,ailab:120000,empire:160000,major:250000};
+Object.keys(RECOST).forEach(k=>{const it=CAT[k],f=RECOST[k]/it.cost;it.cost=RECOST[k];if(it.inc)it.inc=Math.round(it.inc*f);if(it.upkeep)it.upkeep=Math.max(1,Math.round(it.upkeep*f));});
+const RATE={1:.70,2:.65,3:.60,4:.50};
+const TYF={prop:1,tech:1.15,energy:1.1,staff:.9,mkt:.6,mil:.5};
+Object.keys(CAT).forEach(k=>{const it=CAT[k];if(it.tier&&it.inc)it.inc=Math.max(1,Math.round(it.cost*RATE[it.tier]*TYF[it.type]));});
+Object.assign(CAT.media,{bcap:1});Object.assign(CAT.rmedia,{bcap:1});Object.assign(CAT.influ2,{bcap:1});Object.assign(CAT.adnet,{bcap:2});Object.assign(CAT.platform,{bcap:2});Object.assign(CAT.conglomerate,{bcap:3});Object.assign(CAT.hospital,{bcap:1});Object.assign(CAT.shadow,{bcap:1});
+CAT.charter={name:'City Charter',type:'svc',cost:250000,fixed:true,note:'Buy the city itself. Requires owning the Police, Hospital Network and Water Utility. Whoever holds it at the end of a round wins.'};
+const TIER={1:{name:'Local',unlock:0},2:{name:'Regional',unlock:700},3:{name:'Conglomerate',unlock:5000},4:{name:'Megacorp',unlock:80000}};
+const TF={1:1,2:15,3:400,4:6000};
+const DECKS={1:[],2:[],3:[],4:[]};
+Object.keys(CAT).forEach(k=>{if(CAT[k].tier)DECKS[CAT[k].tier].push(k);});
+const MILDECK={1:[],2:[],3:[],4:[]};
+Object.keys(CAT).forEach(k=>{if(CAT[k].tier&&CAT[k].type==='mil')MILDECK[CAT[k].tier].push(k);});
+/* market price of one point of Might in each tier, from the security assets on sale there */
+const MIGHTPRICE={};
+[1,2,3,4].forEach(t=>{const xs=MILDECK[t].filter(k=>CAT[k].might>0).map(k=>CAT[k].cost/CAT[k].might);MIGHTPRICE[t]=xs.reduce((a,b)=>a+b,0)/xs.length;});
+const BOARD=5;
+const MARKET_IDS=Object.keys(CAT).filter(k=>CAT[k].tier>0);
+const SVC_IDS=['police','hospital','water'];
+const AUCTION_IDS=SVC_IDS.concat(['charter']);
+const ACT_IDS=['assassin','sabotage','raid'];
+const ACT_INFO={
+  assassin:['Target: a rival firm or a Crook Company boss.','Roll a die, add 3 (plus 1 for each tier you have reached), subtract the target\'s Detection.','Margin 4+: clean kill, nobody knows. Margin 1–3: kill, but it leaks (Unrest +1, you can pay to bury it). 0 or less: botched and public.','A rolled 1 always fails, whatever your bonuses.','A killed executive cuts the target\'s income 30% for 2 rounds and costs them 10% of their cash.'],
+  sabotage:['Target: a rival firm.','Roll a die, add 2 (plus 1 per tier reached), subtract their Detection.','Success knocks their best-earning asset offline for 2 rounds. A narrow success gets traced (Unrest +1).','Failure costs you legal fees. A rolled 1 always fails.'],
+  raid:['Target: a rival firm or a Crook Company. Open military action: always adds Unrest.','Your die + your Might against their die + Detection + half their Might.','Win by 3+: seize their biggest asset (or a cash haul). Win by 1–2: take cash. Lose: casualties cost money and brand.','You can raid each rival only once per round.']
+};
+
+const CITY=[
+  {t:'Dock workers walk out',x:'The port grinds to a halt and the footage spreads.',k:1,c:3},
+  {t:'Bread costs a day\'s wage',x:'Staples double in price across the east side.',k:1,c:3},
+  {t:'Water main ruptures',x:'Half the city loses taps for two days.',k:2,c:null},
+  {t:'Layoffs leak',x:'A spreadsheet of 4,000 cuts reaches the press.',k:1,c:2},
+  {t:'Rolling blackout',x:'The grid fails in the dark of winter.',k:2,c:null},
+  {t:'Emergency rooms overflow',x:'Triage tents fill the hospital car parks.',k:2,c:6},
+  {t:'Chemical spill in the river',x:'Fish first, then pets, then headlines.',k:2,c:6},
+  {t:'Crackdown video goes viral',x:'A guard, a baton, a phone camera.',k:1,c:3},
+  {t:'Tenement fire',x:'Forty families on the sidewalk.',k:1,c:2},
+  {t:'Mid-cap bankruptcy',x:'A supplier folds and takes the payroll with it.',k:1,c:null},
+  {t:'Hoarders empty the shelves',x:'Shortages, queues, shouting.',k:1,c:3},
+  {t:'Quiet week',x:'Nothing burns. Enjoy it.',k:0,c:null},
+  {t:'Charity gala',x:'Black ties, bright cameras, a thin layer of goodwill.',k:-1,c:null}
+];
+const CROOK_DECK=[
+  {t:'Quiet quarter',norm:{p:3},sev:{loot:5}},
+  {t:'Protection racket',norm:{p:-3},sev:{loot:6}},
+  {t:'Shipment lands',norm:{p:6},sev:{ticks:1}},
+  {t:'Heat from the precinct',norm:{ticks:1},sev:{ticks:1,loot:4}},
+  {t:'Turf war',norm:{might:-1},sev:{might:2,p:-5}},
+  {t:'Debt called in',norm:{p:-4},sev:{loot:8}}
+];
+const CROOK_DEFS=[
+  {name:'Dockside Syndicate',a:{name:'Pier 9 Cargo Yard',type:'prop',cost:18,inc:4}},
+  {name:'The Velvet Cartel',a:{name:'Velvet Row Nightlife',type:'prop',cost:20,inc:5}},
+  {name:'Redline Couriers',a:{name:'Redline Freight Depot',type:'prop',cost:16,inc:3}}
+];
+const AI_NAMES=['Halcyon Group','Obsidian Meridian','Vantablack Logistics','Pyrrhic Industries','Sable & Crane','Ironwater Capital'];
+
+/* ---------- state ---------- */
+let G=null;
+let SETUP={name:'Northgate Consolidated',strength:'marketing',mode:'multi',speed:'standard'};
+const GOAL=1000000;
+const SPEED={fast:{name:'Fast',mult:1.3,desc:'Returns ×1.3. Shorter game.'},standard:{name:'Standard',mult:1,desc:'Returns ×1.'},slow:{name:'Slow',mult:.7,desc:'Returns ×0.7. A long climb.'}};
+let UI={modal:null,last:null};
+
+const F=id=>G.firms[id];
+const CR=id=>G.crooks.find(c=>c.id===id);
+const alive=()=>G.firms.filter(f=>!f.out);
+const me=()=>G.firms.find(f=>f.human);
+const uid=()=>++G.uidc;
+function log(t,c){G.log.unshift({r:G.round,t,c:c||''});if(G.log.length>160)G.log.pop();if(G.collect)G.report.push({t,c:c||''});}
+
+/* ---------- derived stats ---------- */
+const crookMight=f=>(G&&G.crooks?G.crooks:[]).reduce((t,c)=>t+(!c.out&&c.partner===f.id?Math.floor(c.might/2):0),0);
+const might=f=>Math.max(0,crookMight(f)+f.baseMight+sum(f.assets,a=>a.off>0?0:(a.might||0))-(f.drain||0)+sum(f.loans||[],l=>l.amt));
+const hireCost=f=>Math.round(MIGHTPRICE[(f.drainLog&&f.drainLog.length)?Math.min.apply(null,f.drainLog):tierOf(f)]);
+function hireOne(f){const c=hireCost(f);if(f.drain<=0||f.cash<c)return 0;f.cash-=c;f.drain--;if(f.drainLog&&f.drainLog.length){const m=Math.min.apply(null,f.drainLog);f.drainLog.splice(f.drainLog.indexOf(m),1);}return c;}
+const security=f=>f.baseSec+sum(f.assets,a=>a.off>0?0:(a.sec||0))+(f.tempSec&&f.tempSec.rounds>0?f.tempSec.amt:0);
+const adPower=f=>f.baseAd+sum(f.assets,a=>a.adp||0);
+const shieldOf=f=>sum(f.assets,a=>a.shield||0);
+const spaceUsed=f=>f.assets.filter(a=>a.type!=='svc').length;
+const investedOf=f=>(G.crooks||[]).reduce((t,c)=>t+(c.out?0:((c.invest&&c.invest[f.id])||0)),0);
+const bookValue=f=>f.cash+sum(f.assets,a=>a.cost)+investedOf(f);
+const capMult=f=>12+.3*f.brand+(f.str==='marketing'?4:0);
+const netWorth=f=>Math.max(0,Math.round(bookValue(f)+capMult(f)*incomeCalc(f,true).total));
+const svcYield=(f,a)=>Math.max(K(a.mode==='squeeze'?6:3),Math.round(Math.max(0,bookValue(f))*(a.mode==='squeeze'?.01:.005)));
+const brandCap=f=>Math.min(25,Math.min(20,10+Math.floor((((G&&G.round)||1)-1)/2))+sum(f.assets,a=>a.bcap||0));
+const addBrand=(f,n)=>{f.brand=clamp(f.brand+n,0,Math.max(f.brand,brandCap(f)));};
+const jvCost=(a,b)=>Math.max(K(8),Math.round(Math.min(netWorth(a),netWorth(b))*.04));
+const tierOf=f=>{let t=1;const nw=netWorth(f);for(let i=1;i<=4;i++)if(nw>=TIER[i].unlock)t=i;return t;};
+const LOAN={1:1,2:3,3:8,4:20};
+function upkeepOf(f){
+  let u=sum(f.assets,a=>a.upkeep||0);
+  f.assets.forEach(a=>{if(a.type==='svc'&&a.mode==='reliable')u+=K(1);});
+  return u+K(Math.max(0,spaceUsed(f)-SLOTS()));
+}
+function price(f,cid){
+  const it=CAT[cid];let p=it.cost;
+  if((it.type==='svc'||it.type==='act')&&!it.fixed)p=it.cost*G.U;
+  if(f.str==='military'&&it.type==='mil')p*=.8;
+  if(f.str==='commercial'&&it.type==='tech')p*=.85;
+  if(f.str==='marketing'&&it.type==='mkt')p*=.85;
+  return Math.max(1,Math.round(p));
+}
+function incomeCalc(f,steady){
+  const base=sum(f.assets,a=>(a.type==='svc'||a.off>0)?0:(a.inc||0)+(f.str==='military'&&a.type==='mil'&&CAT[a.cid]?Math.round(a.cost*RATE[CAT[a.cid].tier]*.5):0));
+  const rows=[];let m=1;
+  const add=(l,x)=>{if(Math.abs(x)>0.001){rows.push([l,x]);m+=x;}};
+  if(f.str==='commercial')add('Commercial margins',.05);
+  add('Brand',f.brand*(f.str==='marketing'?.035:.015));
+  if(f.stance==='exploit')add('Exploited labor',.35);
+  if(f.stance==='fair')add('Fair wages',-.10);
+  if(!steady&&G.econ!==1)add(G.econ>1?'Boom':'Bust',G.econ-1);
+  if(!steady&&f.pen>0)add('Executive loss',-.30);
+  const half=!steady&&G.unrestRound;
+  if(half)rows.push(['UNREST (income halved)',-.5]);
+  if(G.mult!==1)rows.push(['Game speed (×'+G.mult+')',G.mult-1]);
+  const svc=sum(f.assets.filter(a=>a.type==='svc'&&a.cid!=='charter'),a=>svcYield(f,a));
+  const fac=(half?.5:1)*G.mult;
+  return {base,rows,svc:Math.round(svc*fac),total:Math.round((base*Math.max(0,m)+svc)*fac)};
+}
+function svcOwner(cid){
+  for(const f of alive()){const a=f.assets.find(x=>x.cid===cid);if(a)return {f,a};}
+  return null;
+}
+function feesDue(f){
+  let t=0;
+  SVC_IDS.forEach(cid=>{const o=svcOwner(cid);if(o&&o.f.id!==f.id)t+=K(o.a.mode==='squeeze'?2:1);});
+  return t;
+}
+function itemStats(it){
+  const p=[];
+  if(it.inc)p.push('+$'+it.inc+'M / round');
+  if(it.might)p.push('Might +'+it.might);
+  if(it.sec)p.push('Detection +'+it.sec);
+  if(it.adp)p.push('Ad power +'+it.adp);
+  if(it.shield)p.push('Exposure odds −1 step');
+  if(it.upkeep)p.push('Upkeep $'+it.upkeep+'M');
+  return p.join(' · ');
+}
+
+/* ---------- setup / new game ---------- */
+function addAsset(f,cid,costOverride){
+  const it=CAT[cid];
+  const a={uid:uid(),cid,bcap:it.bcap||0,name:it.name,type:it.type,cost:costOverride!=null?costOverride:it.cost,inc:it.inc||0,might:it.might||0,sec:it.sec||0,adp:it.adp||0,shield:it.shield||0,upkeep:it.upkeep||0,off:0};
+  if(it.type==='svc'&&cid!=='charter')a.mode='reliable';
+  f.assets.push(a);return a;
+}
+function drawCard(t,i){const d=i===BOARD-1?MILDECK[t]:DECKS[t];return d[R(d.length)];}
+function mkFirm(i,name,str,human){
+  const S=STR[str];
+  return {id:i,name,str,human,color:i,cash:START_CASH,brand:S.brand,baseMight:S.might,baseSec:S.sec,baseAd:S.ad,
+    assets:[],hand:[],stance:'standard',hidden:0,pen:0,tempSec:null,out:false,trust:0,campaigned:false,drain:0,took:false,loans:[]};
+}
+function startGame(){
+  const strs=['marketing','military','commercial'];
+  const names=shuffle(AI_NAMES).slice(0,3);
+  const aiStr=strs.filter(s=>s!==SETUP.strength).concat([strs[R(3)]]);
+  G={startedAt:Date.now(),U:1,round:1,uidc:0,unrest:0,unrestRound:false,martial:0,martialBy:null,econ:1,mode:SETUP.mode,goal:GOAL,mult:SPEED[SETUP.speed].mult,
+     unrestGain:0,firms:[],crooks:[],market:{1:[],2:[],3:[],4:[]},log:[],pending:[],inbox:[],pacts:[],order:[],turnIdx:0,phase:'human',turn:{step:'income'},
+     cityQueue:[],ask:null,report:[],collect:false,result:null,stats:{}};
+  G.firms.push(mkFirm(0,(SETUP.name||'Northgate Consolidated').slice(0,28),SETUP.strength,true));
+  for(let i=0;i<3;i++)G.firms.push(mkFirm(i+1,names[i],aiStr[i],false));
+  G.firms.forEach(f=>{
+    addAsset(f,'store');addAsset(f,'ware');
+    if(f.str==='military')addAsset(f,'guard');
+  });
+  CROOK_DEFS.forEach((d,i)=>G.crooks.push({id:i,name:d.name,might:1+R(2),assets:[Object.assign({uid:uid(),cid:null,might:0,sec:0,adp:0,shield:0,upkeep:0,off:0,base:{cost:d.a.cost,inc:d.a.inc}},d.a)],partner:null,out:false,invest:{}}));
+  for(let t=1;t<=4;t++)for(let i=0;i<BOARD;i++)G.market[t].push(drawCard(t,i));
+  log('The city is open for business. No regulators. No refunds.');
+  UI={modal:null,last:null};
+  beginRound();
+}
+
+/* ---------- rounds and turns ---------- */
+function beginRound(){
+  G.collect=false;G.report=[];G.adRelief=0;G.raided={};
+  const al=alive();G.U=niceUnit(Math.min.apply(null,al.map(f=>Math.max(0,bookValue(f))))/40);
+  G.crooks.forEach(c=>c.assets.forEach(a=>{if(a.base){a.cost=a.base.cost*G.U;a.inc=a.base.inc*G.U;}}));
+  const n=G.firms.length,first=(G.round-1)%n;
+  G.order=[];for(let i=0;i<n;i++)G.order.push((first+i)%n);
+  G.turnIdx=0;
+  log('— Round '+G.round+' begins'+(G.unrestRound?' under UNREST: income is halved.':'.'),G.unrestRound?'bad':'');
+  advance();
+}
+function advance(){
+  for(;;){
+    if(G.turnIdx>=G.order.length){endOfTurns();return;}
+    const f=F(G.order[G.turnIdx]);
+    if(f.out){G.turnIdx++;continue;}
+    if(f.human){G.phase='human';G.turn={step:'income'};UI.last=null;render();return;}
+    aiTurn(f);G.turnIdx++;
+  }
+}
+function endTurn(){G.turnIdx++;UI.last=null;advance();}
+function endOfTurns(){
+  if(G.inbox.length){G.phase='inbox';render();return;}
+  startCity();
+}
+
+/* ---------- economy ---------- */
+function collectIncome(f){
+  const c=incomeCalc(f);
+  f.cash+=c.total;G.maxInc=Math.max(G.maxInc||0,c.total);
+  let fee=0;
+  SVC_IDS.forEach(cid=>{const o=svcOwner(cid);if(o&&o.f.id!==f.id){const x=K(o.a.mode==='squeeze'?2:1);o.f.cash+=x;f.cash-=x;fee+=x;}});
+  log(f.name+' collects '+$m(c.total)+(G.unrestRound?' (halved by UNREST)':'')+(fee?' and pays '+$m(fee)+' in service fees':'')+'.');
+  return c.total;
+}
+function whyNot(f,cid,slotPrice){
+  const it=CAT[cid];const p=slotPrice!=null?slotPrice:price(f,cid);
+  if(it.tier&&netWorth(f)<TIER[it.tier].unlock)return 'Unlocks at '+$m(TIER[it.tier].unlock)+' market cap';
+  if(it.type==='svc'&&svcOwner(cid))return 'Already privatized';
+  if(cid==='charter'&&!SVC_IDS.every(c=>f.assets.some(a=>a.cid===c)))return 'Own the Police, Hospital and Water first';
+  if(f.cash<p)return 'Need '+$m(p-f.cash)+' more';
+  if(it.type==='act'){
+    if(f.hand.length>=5)return 'Hand is full (5)';
+    if(cid==='assassin'&&f.hand.filter(c=>c.id==='assassin').length>=3)return 'Only 3 assassins will trust you';
+  }else if(it.type!=='svc'&&spaceUsed(f)>=SLOTS())return 'No building space ('+SLOTS()+')';
+  return '';
+}
+function takeLoss(f,cid){
+  const it=CAT[cid];
+  return Math.max(1,Math.ceil(.6*it.cost/MIGHTPRICE[it.tier]*(f.str==='military'?.85:1)));
+}
+function absorbNeed(cid){const it=CAT[cid];return 2*((it.might||0)+(it.sec||0))+2;}
+function whyNoTake(f,cid){
+  const it=CAT[cid];
+  if(f.took)return 'Already took one this turn';
+  if(netWorth(f)<TIER[it.tier].unlock)return 'Locked';
+  if(spaceUsed(f)>=SLOTS())return 'No building space';
+  if(it.type!=='mil'&&it.cost>Math.max(0,bookValue(f))*.35)return 'Too big to hold (max '+$m(Math.floor(Math.max(0,bookValue(f))*.35))+', 35% of your book value)';
+  if(it.type==='mil'){const n=absorbNeed(cid);return might(f)>=n?'':'Need Might '+n+' to make them defect';}
+  const l=takeLoss(f,cid);
+  if(might(f)<l)return 'Need Might '+l;
+  return '';
+}
+function takeItem(f,cid,t,i){
+  const why=whyNoTake(f,cid);if(why)return why;
+  const it=CAT[cid];
+  f.took=true;
+  if(it.type==='mil'){
+    addAsset(f,cid);G.market[t][i]=drawCard(t,i);
+    log(f.name+'\'s force is overwhelming. The '+it.name+' surrender and switch logos. Their salaries are '+f.name+'\'s problem now (upkeep '+$m(it.upkeep||0)+').','warn');
+    return '';
+  }
+  const l=takeLoss(f,cid);
+  f.drain=(f.drain||0)+l;f.drainLog=f.drainLog||[];for(let k=0;k<l;k++)f.drainLog.push(it.tier);
+  const ta=addAsset(f,cid);ta.off=1;G.market[t][i]=drawCard(t,i);
+  log(f.name+' takes '+it.name+' by force and loses '+l+' Might. Those troops are gone until it hires more guns. The site is occupied and earns nothing next round.','warn');
+  addEvent({title:'Hostile seizure',text:f.name+' simply took '+it.name+'. Nobody signed anything.',ticks:1,cost:3,cul:f.id,tag:'scandal'});
+  if(f.human)G.firms.forEach(o=>{if(!o.human)o.trust-=1;});
+  return '';
+}
+function buyItem(f,cid,t,i){
+  const why=whyNot(f,cid);if(why)return why;
+  const it=CAT[cid],p=price(f,cid);
+  f.cash-=p;
+  if(it.type==='act')f.hand.push({uid:uid(),id:cid,name:it.name});else addAsset(f,cid,it.type==='svc'?p:undefined);
+  if(t!=null)G.market[t][i]=drawCard(t,i);
+  log(f.name+' buys '+it.name+' for '+$m(p)+'.');
+  return '';
+}
+function sellAsset(f,auid){
+  const i=f.assets.findIndex(a=>a.uid===auid);if(i<0)return;
+  const a=f.assets.splice(i,1)[0];
+  const v=Math.floor(a.cost*.6);f.cash+=v;
+  log(f.name+' sells '+a.name+' for '+$m(v)+'.');
+  if(f.human)UI.last=[a.name+' sold for '+$m(v)+'.'];
+}
+
+/* ---------- events, unrest ---------- */
+function addEvent(e){if(e.ticks>1)e.ticks=1;if(e.cost!=null)e.cost=e.cost*G.U;G.pending.push(Object.assign({id:uid(),tag:'scandal',cul:null,text:''},e));}
+function effCost(ev,payer){return ev.cost==null?null:Math.max(1,Math.round(ev.cost*(1-Math.min(.6,(payer?adPower(payer):0)*.1))*(payer&&payer.assets.some(a=>a.cid==='water')?.75:1)));}
+function bumpUnrest(n){
+  let got=0;
+  for(let i=0;i<n;i++){
+    const g=G.unrestGain||0;
+    if(g>=3||(g===2&&Math.random()>.35))break;
+    G.unrest=Math.min(MAXU,G.unrest+1);G.unrestGain=g+1;got++;
+  }
+  return got;
+}
+function applyTicks(ev){
+  if(ev.ticks>0){const g=bumpUnrest(ev.ticks);log('"'+ev.title+'" '+(g?'pushes Unrest up '+g+'.':'adds nothing: the city has taken all it can this round.'),g?'warn':'good');}
+  else if(ev.ticks<0){G.unrest=Math.max(0,G.unrest+ev.ticks);log('"'+ev.title+'" eases Unrest.','good');}
+  else log('"'+ev.title+'": nothing happens.');
+  if(ev.tag==='scandal'&&ev.cul!=null&&ev.ticks>0){const c=F(ev.cul);c.brand=Math.max(0,c.brand-1);}
+}
+function buryEvent(ev,payerNames){
+  log('"'+ev.title+'" is buried'+(payerNames?' ('+payerNames+')':'')+'.','good');
+  if(ev.tag==='material'&&!ev.delayed){
+    G.pending.push(Object.assign({},ev,{id:uid(),delayed:true,ticks:ev.ticks,cost:null,title:ev.title+' (resurfaces)',text:'The problem you hid is back, and ads cannot hide it twice.'}));
+    log('Nothing was fixed. It comes back next round and cannot be hidden again.','warn');
+  }
+}
+function startCity(){
+  G.phase='city';G.collect=true;G.report=[];UI.last=null;G.unrestGain=0;
+  log('— City reaction','');
+  // exposure of worker exploitation
+  alive().forEach(f=>{
+    if(f.stance==='exploit'){
+      f.hidden++;
+      const p=clamp(f.hidden/6-0.17*shieldOf(f),0.05,0.9);
+      if(Math.random()<p){
+        addEvent({title:'Worker exploitation exposed',text:f.name+' ran its floors on overtime nobody was paid for. Someone filmed it.',ticks:2,cost:6,cul:f.id,tag:'scandal'});
+        f.hidden=0;
+      }
+    }
+  });
+  // service failures
+  SVC_IDS.forEach(cid=>{
+    const o=svcOwner(cid);
+    const p=o?(o.a.mode==='squeeze'?.4:.05):.15;
+    if(Math.random()<p){
+      const it=CAT[cid];
+      addEvent({title:it.name+' fails',text:o?(o.a.mode==='squeeze'?o.f.name+' squeezed it for margin and it broke.':'Even well-run services fail.'):'Nobody owns it, so nobody fixed it.',ticks:2,cost:cid==='police'?8:null,cul:o?o.f.id:null,tag:'material'});
+    }
+  });
+  // city card(s)
+  const draws=G.round>=8?2:1;
+  for(let i=0;i<draws;i++){
+    const c=CITY[R(CITY.length)];
+    addEvent({title:c.t,text:c.x,ticks:c.k,cost:c.c,tag:c.k>0?'material':'scandal'});
+  }
+  // crook partners
+  G.crooks.filter(c=>!c.out&&c.partner!=null).forEach(c=>{
+    const st=c.invest&&c.invest[c.partner];
+    if(st){const pay=Math.round(st*.3);F(c.partner).cash+=pay;log(F(c.partner).name+' collects '+$m(pay)+' from its stake in '+c.name+'.');}
+    crookCard(c,false);
+  });
+  G.cityQueue=G.pending.splice(0);
+  processCity();
+}
+function processCity(){
+  G.ask=null;
+  while(G.cityQueue.length){
+    const ev=G.cityQueue[0];
+    const r=autoResolve(ev);
+    if(r==='ask'){G.ask=ev;render();return;}
+    G.cityQueue.shift();
+  }
+  finishCity();
+}
+function autoResolve(ev){
+  if(ev.cost==null||ev.ticks<=0){applyTicks(ev);return 'done';}
+  const near=G.unrest+ev.ticks;
+  // culprit AI pays to bury
+  if(ev.cul!=null&&!F(ev.cul).human){
+    const c=F(ev.cul),cost=effCost(ev,c);
+    if(c.cash>=cost+K(4)&&(near>=5||Math.random()<.6)){c.cash-=cost;buryEvent(ev,c.name+' pays '+$m(cost));return 'done';}
+  }
+  // AI volunteers when the city is on the edge
+  if(near>=8){
+    const v=alive().filter(f=>!f.human&&f.cash>=effCost(ev,f)+K(10)).sort((a,b)=>adPower(b)-adPower(a))[0];
+    if(v){const cost=effCost(ev,v);v.cash-=cost;buryEvent(ev,v.name+' pays '+$m(cost)+' to protect its own operations');return 'done';}
+  }
+  const p=me();
+  if(p.out){applyTicks(ev);return 'done';}
+  if((ev.cul===p.id)||near>=6)return 'ask';
+  applyTicks(ev);return 'done';
+}
+function crookCard(c,severe){
+  const card=CROOK_DECK[R(CROOK_DECK.length)];
+  const e=severe?card.sev:card.norm;
+  let msg=c.name+': '+card.t;
+  const pf=c.partner!=null?F(c.partner):null;
+  if(e.p&&pf){pf.cash+=e.p*G.U;msg+=' ('+pf.name+' '+(e.p>0?'+':'')+$m(e.p*G.U)+')';}
+  if(e.might){c.might=clamp(c.might+e.might,0,CROOK_MAX);msg+=' (Might '+(e.might>0?'+':'')+e.might+')';}
+  if(e.ticks){
+    if(severe){const g=bumpUnrest(e.ticks);if(g)msg+=' (Unrest +'+g+')';}
+    else addEvent({title:c.name+' draws heat',text:'A crook deal gets noisy.',ticks:e.ticks,cost:3,cul:c.partner,tag:'scandal'});
+  }
+  if(e.loot&&severe){
+    const t=alive().filter(f=>f.id!==c.partner).sort((a,b)=>security(a)-security(b))[0];
+    if(t){const x=Math.min(e.loot*G.U,Math.max(0,Math.round(t.cash*.3)));t.cash-=x;msg+=' (looted '+t.name+' '+$m(x)+')';}
+  }
+  log(msg,severe?'bad':'');
+}
+function riot(f){
+  const pool=1+Math.floor(f.brand/3);
+  const rolls=[];for(let i=0;i<pool;i++)rolls.push(d6());
+  const best=Math.max.apply(null,rolls);
+  const bonus=Math.floor((security(f)+might(f))/4);
+  const r=best+bonus;
+  const pct=r>=6?0:r===5?.05:r===4?.10:r===3?.15:.25;
+  const val=sum(f.assets,a=>a.type==='svc'?0:a.cost);
+  const dmg=Math.round(val*pct);
+  f.cash-=dmg;
+  log('Riot check, '+f.name+': '+rolls.map(x=>DIE[x]).join('')+' best '+best+(bonus?' +'+bonus+' defenses':'')+' → '+(pct?Math.round(pct*100)+'% property damage ('+$m(dmg)+')':'no damage')+'.',pct>=.15?'bad':pct?'warn':'good');
+  return dmg;
+}
+function triggerUnrest(){
+  G.unrestRound=true;
+  log('UNREST ERUPTS. Income is halved next round.','bad');
+  UI.last=null;
+  alive().forEach(riot);
+  G.crooks.filter(c=>!c.out).forEach(c=>crookCard(c,true));
+}
+function finishCity(){
+  if(G.unrestRound){G.unrest=Math.max(0,G.unrest-2);G.unrestRound=false;log('The streets quiet down. Unrest eases two ticks.','good');}
+  if(G.unrest>=TRIG){
+    if(G.martial>0)log('Martial law keeps the lid on a city at its breaking point.','warn');
+    else triggerUnrest();
+  }
+  if(G.martial>0)G.martial--;
+  // crooks grow
+  G.crooks.filter(c=>!c.out).forEach(c=>{if(c.might<CROOK_MAX)c.might++;});
+  upkeep();
+  // market churn
+  for(let t=1;t<=4;t++){const i=R(BOARD);G.market[t][i]=drawCard(t,i);}
+  const e=d6();G.econ=e===1?.85:e===6?1.15:1;
+  if(G.econ!==1)log(G.econ>1?'Markets boom next round (+15% income).':'Markets sour next round (−15% income).',G.econ>1?'good':'warn');
+  G.collect=false;
+  const v=checkVictory();
+  if(v){G.phase='over';render();return;}
+  G.phase='report';render();
+}
+function upkeep(){
+  alive().forEach(f=>{
+    const u=upkeepOf(f);
+    if(u){f.cash-=u;log(f.name+' pays '+$m(u)+' in upkeep.');}
+    if(f.stance==='fair')addBrand(f,1);
+    if(f.assets.some(a=>a.cid==='hospital'))addBrand(f,1);
+    if(f.assets.some(a=>a.type==='svc'&&a.cid!=='charter'&&a.mode==='reliable')&&G.round%2===0)addBrand(f,1);
+    if(f.stance!=='exploit')f.hidden=Math.max(0,f.hidden-1);
+    f.assets.forEach(a=>{if(a.off>0)a.off--;});
+    if(f.pen>0)f.pen--;
+    if(f.tempSec){f.tempSec.rounds--;if(f.tempSec.rounds<=0)f.tempSec=null;}
+    f.loans=(f.loans||[]).map(l=>({amt:l.amt,rounds:l.rounds-1})).filter(l=>l.rounds>0);
+    f.campaigned=false;f.took=false;
+    while(f.cash<0&&f.assets.length){
+      f.assets.sort((a,b)=>a.cost-b.cost);
+      const a=f.assets.shift();const v=Math.floor(a.cost*.5);f.cash+=v;
+      log(f.name+' cannot cover its debts and liquidates '+a.name+' for '+$m(v)+'.','bad');
+    }
+    if(f.cash<0){f.out=true;log(f.name+' collapses into bankruptcy.','bad');G.crooks.forEach(c=>{if(c.partner===f.id)c.partner=null;});}
+  });
+  G.pacts.forEach(p=>p.rounds--);G.pacts=G.pacts.filter(p=>p.rounds>0);
+}
+function checkVictory(){
+  const A=alive(),T=G.goal,p=me();
+  if(p.out){G.result={winners:[],reason:'Your company was liquidated. The city does not mourn.'};return true;}
+  let w=null,reason='';
+  const ch=A.find(f=>f.assets.some(a=>a.cid==='charter'));
+  if(ch){G.result={winners:[ch.id],reason:ch.name+' bought the city. Every street, every cop, every tap. Game over.'};return true;}
+  if(G.mode==='last'){
+    if(A.length<=1){w=A;reason='Last solvent company standing.';}
+  }else{
+    const hit=A.filter(f=>netWorth(f)>=T);
+    if(hit.length){
+      if(G.mode==='multi'){w=hit;reason=(hit.length>1?'Several firms':'One firm')+' crossed the '+$m(T)+' megacorp line. Success is not zero-sum.';}
+      else{w=[hit.sort((a,b)=>netWorth(b)-netWorth(a))[0]];reason='First past the '+$m(T)+' line takes the city.';}
+    }else if(A.length<=1){w=A;reason='Everyone else is gone.';}
+  }
+  if(!w&&G.round>=MAXR){w=[A.slice().sort((a,b)=>netWorth(b)-netWorth(a))[0]];reason='Round limit reached. Richest firm takes the title.';}
+  if(w){G.result={winners:w.map(f=>f.id),reason};return true;}
+  return false;
+}
+function nextRound(){G.round++;G.phase='human';UI.last=null;beginRound();}
+
+/* ---------- actions: ads, martial law, cards, crooks ---------- */
+function campaign(f){
+  if(f.campaigned||f.cash<K(4))return ['Cannot run a campaign.'];
+  f.cash-=K(4);f.campaigned=true;
+  const gain=1+Math.floor(adPower(f)/2);
+  let relieved=false;
+  addBrand(f,gain);
+  const r=d6();const out=[f.name+' runs an ad campaign: brand +'+gain+'.'];
+  if(G.unrest>0&&(G.adRelief||0)>=3)out.push('Ad dice '+DIE[r]+' +'+adPower(f)+': the public is tired of spin. Campaigns have already cut Unrest 3 this round.');
+  else if(G.unrest>0&&r+adPower(f)>=5){G.unrest--;G.adRelief=(G.adRelief||0)+1;relieved=true;out.push('Ad dice '+DIE[r]+' +'+adPower(f)+': the story shifts. Unrest −1 ('+G.adRelief+'/3 this round).');}
+  else if(G.unrest>0)out.push('Ad dice '+DIE[r]+' +'+adPower(f)+': nobody believes it. Unrest holds.');
+  if(relieved&&f.str==='marketing'){
+    alive().forEach(o=>{if(o.id===f.id||o.cash<=0)return;const fee=K(2),x=o.cash>=fee?fee:Math.floor(o.cash/2);if(x<=0)return;o.cash-=x;f.cash+=x;out.push(o.name+' pays '+f.name+' '+$m(x)+(x<fee?' (half of everything it has)':'')+' for the calmer streets.');});
+  }
+  out.forEach(x=>log(x));return out;
+}
+function imposeMartial(f){
+  if(G.martial>0||might(f)<6||f.cash<K(5))return ['Martial law is unavailable.'];
+  f.cash-=K(5);G.martial=2;G.martialBy=f.id;
+  const out=[f.name+' imposes martial law ('+$m(K(5))+'). A riot is delayed for two city reactions; nothing is fixed.'];
+  alive().forEach(o=>{if(o.id!==f.id&&G.unrest>=6&&o.cash>=K(6)){o.cash-=K(3);f.cash+=K(3);out.push(o.name+' pays '+f.name+' '+$m(K(3))+' for protection.');}});
+  out.forEach(x=>log(x,'warn'));return out;
+}
+function hurt(t){t.pen=2;t.cash=Math.round(t.cash*.9);}
+function strike(att,cardUid,kind,tid){
+  const ci=att.hand.findIndex(c=>c.uid===cardUid);if(ci<0)return ['No such card.'];
+  G.raided=G.raided||{};
+  if(att.hand[ci].id==='raid'&&kind==='firm'&&G.raided[att.id+'>'+tid])return ['You already raided them this round. One raid per target per round.'];
+  const card=att.hand.splice(ci,1)[0];
+  if(card.id==='raid'&&kind==='firm')G.raided[att.id+'>'+tid]=1;
+  const ob=tierOf(att)-1;
+  const L=[];
+  if(kind==='firm'){
+    const t=F(tid);
+    if(card.id==='assassin'){
+      const roll=d6(),det=security(t),m=roll===1?-99:roll+3+ob-det;
+      L.push(att.name+' sends an assassin at '+t.name+': '+DIE[roll]+' +'+(3+ob)+' against Detection '+det+(roll===1?' · a natural 1 always fails.':' = margin '+m+'.'));
+      if(m>=4){L.push('Clean and silent. Nobody knows who did it.');hurt(t);}
+      else if(m>=1){L.push('The target is dead, but the operation leaks.');hurt(t);addEvent({title:'Assassination goes public',text:'An executive of '+t.name+' is dead and the trail leads somewhere expensive.',ticks:2,cost:8,cul:att.id,tag:'scandal'});}
+      else{L.push('Botched. The assassin is caught and talking.');addEvent({title:'Assassination attempt exposed',text:'A failed hit on '+t.name+' is all over the news.',ticks:1,cost:5,cul:att.id,tag:'scandal'});}
+      if(att.human&&t.id!==att.id)t.trust-=3;
+    }else if(card.id==='sabotage'){
+      const roll=d6(),sec=security(t),m=roll===1?-99:roll+2+ob-sec;
+      L.push(att.name+' sabotages '+t.name+': '+DIE[roll]+' +'+(2+ob)+' against Detection '+sec+(roll===1?' · a natural 1 always fails.':' = margin '+m+'.'));
+      if(m>=1){
+        const tg=t.assets.filter(a=>a.type!=='svc'&&!a.off).sort((a,b)=>(b.inc||0)-(a.inc||0))[0];
+        if(tg){tg.off=2;L.push(tg.name+' goes offline for two rounds.');}else L.push('There was nothing worth breaking.');
+        if(m<3)addEvent({title:'Sabotage traced',text:'Investigators find a pattern at '+t.name+'.',ticks:1,cost:3,cul:att.id,tag:'scandal'});
+      }else{att.cash-=K(3);L.push('The crew is caught. Legal fees: '+$m(K(3))+'.');}
+      if(att.human)t.trust-=2;
+    }else if(card.id==='raid'){
+      const a1=d6(),d1=d6(),atk=a1+might(att),def=d1+security(t)+Math.floor(might(t)/2),diff=atk-def;
+      L.push(att.name+' raids '+t.name+': attack '+DIE[a1]+'+'+might(att)+' = '+atk+' vs defense '+DIE[d1]+'+'+(security(t)+Math.floor(might(t)/2))+' = '+def+'.');
+      addEvent({title:'Open military operation',text:'Armed company troops in the street. The cameras are rolling.',ticks:1,cost:null,cul:att.id,tag:'material'});
+      if(diff>=3){
+        const g=t.assets.filter(a=>a.type!=='svc').sort((a,b)=>b.cost-a.cost)[0];
+        if(g&&spaceUsed(att)<SLOTS()){t.assets.splice(t.assets.indexOf(g),1);att.assets.push(g);L.push('Overwhelming. '+att.name+' seizes '+g.name+'.');}
+        else{const x=Math.min(K(12),Math.max(0,Math.round(t.cash*.3)));t.cash-=x;att.cash+=x;L.push('Overwhelming. '+att.name+' seizes '+$m(x)+' from the vaults.');}
+      }else if(diff>=1){const x=Math.min(K(10),Math.max(0,Math.round(t.cash*.2)));t.cash-=x;att.cash+=x;L.push('A win. '+att.name+' takes '+$m(x)+' in cash.');}
+      else{att.cash-=K(5);att.brand=Math.max(0,att.brand-1);L.push('Repelled. Casualties cost '+att.name+' '+$m(K(5))+' and brand −1.');}
+      if(att.human)t.trust-=3;
+    }
+  }else{
+    const c=CR(tid);
+    if(card.id==='assassin'){
+      const roll=d6(),m=roll===1?-99:roll+3+ob*2-Math.floor(c.might/2);
+      L.push(att.name+' puts a contract on '+c.name+'\'s boss: '+DIE[roll]+' +'+(3+ob*2)+' against half their Might ('+Math.floor(c.might/2)+')'+(roll===1?' · a natural 1 always fails.':' = margin '+m+'.'));
+      if(m>=1){c.might=Math.max(0,c.might-3);L.push('The crew loses its leader. Might −3.');if(m<4)addEvent({title:'Gang boss found dead',text:'Residents notice.',ticks:1,cost:3,cul:att.id,tag:'scandal'});}
+      else{L.push('The contract fails and the crook company knows your name.');addEvent({title:'Failed hit on a crime boss',text:'The wrong people got shot at.',ticks:1,cost:3,cul:att.id,tag:'scandal'});}
+    }else if(card.id==='raid'){
+      const a1=d6(),d1=d6(),atk=a1+might(att),def=d1+c.might+1;
+      L.push(att.name+' raids '+c.name+': '+(a1+might(att))+' vs '+def+'.');
+      addEvent({title:'Open military operation',text:'Armed company troops in the street.',ticks:1,cost:null,cul:att.id,tag:'material'});
+      if(atk>=def){
+        c.might=Math.max(0,c.might-2);
+        const g=c.assets[0];
+        if(g&&spaceUsed(att)<SLOTS()){c.assets.shift();att.assets.push(g);L.push('Raid succeeds. '+att.name+' takes '+g.name+'.');}
+        else{att.cash+=K(6);L.push('Raid succeeds. Stolen cash: '+$m(K(6))+'.');}
+        if(!c.assets.length&&c.might<=0){wipeCrook(c);c.out=true;L.push(c.name+' is finished.');}
+      }else{att.cash-=K(5);L.push('Raid fails. Casualties cost '+$m(K(5))+'.');}
+    }else L.push('That card does not work on a Crook Company.');
+  }
+  L.forEach(x=>log(x,'warn'));
+  return L;
+}
+function partnerCost(f,c){return Math.round(K(8+2*c.might)+Math.floor(c.might/2)*MIGHTPRICE[tierOf(f)]*.3);}
+function buyoutCost(f,c){return Math.round(sum(c.assets,a=>a.cost)*.9+K(4*c.might)+Math.floor(c.might/2)*MIGHTPRICE[tierOf(f)]*.6);}
+function crookDeal(f,kind,cid){
+  const c=CR(cid);if(!c||c.out)return ['Gone.'];
+  if(kind==='partner'){
+    const cost=partnerCost(f,c);
+    if(c.partner!=null)return [c.name+' already has a partner.'];
+    if(f.cash<cost)return ['Need '+$m(cost)+'.'];
+    f.cash-=cost;c.partner=f.id;
+    const o=[f.name+' partners with '+c.name+' ('+$m(cost)+'). Half their Might ('+Math.floor(c.might/2)+') now counts as yours, and their deck works for you, for better or worse.'];
+    log(o[0]);return o;
+  }
+  if(kind==='buy'){
+    const cost=buyoutCost(f,c),gain=Math.floor(c.might/2);
+    if(f.cash<cost)return ['Need '+$m(cost)+'.'];
+    if(spaceUsed(f)+c.assets.length>SLOTS())return ['No building space for their assets.'];
+    f.cash-=cost;c.assets.forEach(a=>f.assets.push(a));c.assets=[];wipeCrook(c);c.out=true;f.baseMight+=gain;
+    const o=[f.name+' buys out '+c.name+' for '+$m(cost)+': it absorbs their holdings and keeps '+gain+' of their soldiers for good (Might +'+gain+').'];
+    log(o[0]);return o;
+  }
+  if(kind==='scare'){
+    const a=d6(),b=d6(),atk=a+might(f),def=b+c.might+2;
+    const o=[f.name+' leans on '+c.name+': '+DIE[a]+'+'+might(f)+' = '+atk+' vs '+DIE[b]+'+'+(c.might+2)+' = '+def+'.'];
+    if(atk>=def){f.cash+=K(5);c.might=Math.max(0,c.might-1);o.push('They pay '+$m(K(5))+' tribute and back off. Might −1.');}
+    else{f.cash-=K(3);o.push('They laugh at you and take '+$m(K(3))+' for their trouble.');}
+    o.forEach(x=>log(x));return o;
+  }
+  if(kind==='invest'){
+    if(c.partner!==f.id)return ['You can only invest in a crew you partner with.'];
+    const amt=Math.max(K(8),Math.round(netWorth(f)*.02));
+    if(f.cash<amt)return ['Need '+$m(amt)+'.'];
+    f.cash-=amt;c.invest=c.invest||{};c.invest[f.id]=(c.invest[f.id]||0)+amt;c.might=clamp(c.might+1,0,CROOK_MAX);
+    const o=[f.name+' invests '+$m(amt)+' in '+c.name+'. The crew grows stronger (Might +1). You collect 30% of your stake each round while it stands.'];
+    log(o[0]);return o;
+  }
+  return [];
+}
+function wipeCrook(c){
+  if(c.invest&&Object.keys(c.invest).some(k=>c.invest[k]>0))log('Investors in '+c.name+' lose their stakes.','bad');
+  c.invest={};
+}
+
+/* ---------- AI ---------- */
+const PREF={marketing:{mkt:1.6,prop:2.2,energy:1.8,staff:1.6,tech:2,mil:.5},military:{mil:3,prop:2,energy:1.5,tech:1,staff:1,mkt:.7},commercial:{tech:3,energy:2.5,prop:2.5,staff:2,mil:.6,mkt:.7}};
+function marketCands(f){const out=[];for(let t=1;t<=4;t++)G.market[t].forEach((cid,i)=>out.push({cid,t,i,it:CAT[cid],p:price(f,cid)}));return out;}
+function aiScore(f,x){
+  const tf=TF[x.it.tier];
+  const v=(x.it.inc||0)+((x.it.might||0)*.8+(x.it.sec||0)*.6+(x.it.adp||0)*1.2)*tf+tf;
+  return (PREF[f.str][x.it.type]||1)*v/x.p+Math.random()*.04;
+}
+function aiUpgrade(f){
+  if(spaceUsed(f)<SLOTS())return;
+  const worst=f.assets.filter(a=>['prop','tech','staff','energy'].indexOf(a.type)>=0).sort((a,b)=>(a.inc||0)-(b.inc||0))[0];
+  if(!worst)return;
+  const sv=Math.floor(worst.cost*.6);
+  const best=marketCands(f).filter(x=>x.it.type!=='mil'&&x.it.type!=='mkt'&&netWorth(f)>=TIER[x.it.tier].unlock&&f.cash+sv-K(4)>=x.p&&(x.it.inc||0)>(worst.inc||0)*1.6).sort((a,b)=>(b.it.inc||0)-(a.it.inc||0))[0];
+  if(best){sellAsset(f,worst.uid);buyItem(f,best.cid,best.t,best.i);}
+}
+function aiTurn(f){
+  // policy
+  if(f.str==='marketing')f.stance=f.brand<5||G.unrest>=6?'fair':'standard';
+  else f.stance=G.unrest>=6?'standard':(Math.random()<.65?'exploit':'standard');
+  f.assets.filter(a=>a.type==='svc'&&a.cid!=='charter').forEach(a=>{a.mode=(G.unrest>=6||f.str==='marketing')?'reliable':(Math.random()<.45?'squeeze':'reliable');});
+  collectIncome(f);
+  // buy the city?
+  const allSvc=SVC_IDS.every(c=>f.assets.some(a=>a.cid===c));
+  if(allSvc&&!svcOwner('charter')&&!whyNot(f,'charter'))buyItem(f,'charter',null,null);
+  const saving=allSvc&&netWorth(f)>=300000&&f.cash<CAT.charter.cost;
+  // rehire lost troops
+  while(f.drain>0&&f.cash>hireCost(f)*4){if(!hireOne(f))break;}
+  // buy
+  for(let k=0;k<3;k++)aiUpgrade(f);
+  if(!f.took&&Math.random()<(f.str==='military'?.45:.12)){
+    const tk=marketCands(f).filter(x=>!whyNoTake(f,x.cid)).map(x=>{x.s=aiScore(f,x);return x;}).sort((a,b)=>b.s-a.s)[0];
+    if(tk&&(tk.p>f.cash||f.str==='military'))takeItem(f,tk.cid,tk.t,tk.i);
+  }
+  for(let n=0;n<(saving?0:3);n++){
+    const cands=marketCands(f).filter(x=>!whyNot(f,x.cid)&&f.cash-x.p>=K(4));
+    if(!cands.length)break;
+    cands.forEach(x=>{x.s=aiScore(f,x);});
+    cands.sort((a,b)=>b.s-a.s);
+    buyItem(f,cands[0].cid,cands[0].t,cands[0].i);
+  }
+  if(f.cash>=K(50)&&Math.random()<.5){
+    const open=SVC_IDS.filter(c=>!svcOwner(c)&&!whyNot(f,c));
+    if(open.length){const c=f.str==='military'&&open.includes('police')?'police':open[R(open.length)];buyItem(f,c,null,null);}
+  }
+  if(f.cash>=K(28)&&f.hand.length<3&&Math.random()<.4){
+    const c=f.str==='military'?'raid':(Math.random()<.5?'assassin':'sabotage');
+    if(!whyNot(f,c))buyItem(f,c,null,null);
+  }
+  // execution
+  if((f.brand<6||G.unrest>=6)&&f.cash>=K(14)&&!f.campaigned)campaign(f);
+  if(f.str==='military'&&G.unrest>=8&&G.martial<=0&&might(f)>=6&&f.cash>=K(8))imposeMartial(f);
+  if(G.unrest<8){
+    f.hand.slice().forEach(card=>{
+      if(Math.random()>.5)return;
+      const foes=alive().filter(o=>o.id!==f.id&&!G.pacts.some(p=>(p.prot===o.id&&p.by===f.id)||(p.prot===f.id&&p.by===o.id)));
+      if(!foes.length)return;
+      foes.forEach(o=>{o.s=netWorth(o)/(1+security(o))+(o.human?-o.trust*3:0)+Math.random()*4;});
+      foes.sort((a,b)=>b.s-a.s);
+      strike(f,card.uid,'firm',foes[0].id);
+    });
+  }
+  if(f.cash>K(34)&&Math.random()<.3){
+    const free=G.crooks.filter(c=>!c.out&&c.partner==null)[0];
+    if(free){
+      const cost=buyoutCost(f,free);
+      if(f.cash>cost+K(30)&&spaceUsed(f)<SLOTS()-1)crookDeal(f,'buy',free.id);else crookDeal(f,'partner',free.id);
+    }
+  }
+  G.crooks.filter(c=>!c.out&&c.partner===f.id).forEach(c=>{if(f.cash>K(40)&&Math.random()<.25)crookDeal(f,'invest',c.id);});
+  aiOffers(f);
+}
+function aiOffers(f){
+  if(f.human)return;
+  const p=me();if(p.out||Math.random()>.5)return;
+  const dup=t=>G.inbox.some(o=>o.from===f.id&&o.type===t);
+  const opts=[];
+  const pt=protectionTerms(p,f);
+  if(might(f)>=4&&pt.lent>=1&&G.unrest>=3&&p.cash>=pt.base&&!dup('protect'))opts.push({type:'protect',price:pt.base,text:f.name+' offers 3 rounds of protection: you borrow '+pt.lent+' Might from them, your Detection rises by 2, and they will not touch you. Price '+$m(pt.base)+'.'});
+  const jc=jvCost(p,f);
+  if(f.cash>=jc*2&&p.cash>=jc&&p.trust>-2&&spaceUsed(p)<SLOTS()&&!dup('jv'))opts.push({type:'jv',price:jc,text:f.name+' proposes a joint venture. Each of you puts in '+$m(jc)+' and owns a stake worth that much, paying '+$m(Math.round(jc*.3))+' per round (30%).'});
+  const best=p.assets.filter(a=>a.type!=='svc').sort((a,b)=>b.cost-a.cost)[0];
+  if(best&&f.cash>=Math.round(best.cost*1.2)+K(8)&&!dup('buy'))opts.push({type:'buy',price:Math.round(best.cost*1.2),auid:best.uid,text:f.name+' offers '+$m(Math.round(best.cost*1.2))+' for your '+best.name+'.'});
+  if(f.str==='military'&&might(f)>=6&&G.unrest>=7&&G.martial<=0&&f.cash>=K(5)&&p.cash>=K(7)&&!dup('martial'))opts.push({type:'martial',price:K(7),text:f.name+' will impose martial law for '+$m(K(7))+'. The riot waits two rounds. The problem does not.'});
+  if(!opts.length)return;
+  const o=opts[R(opts.length)];o.id=uid();o.from=f.id;
+  G.inbox.push(o);
+}
+function applyOffer(o,accept){
+  const p=me(),ai=F(o.from);
+  if(!accept){log('You decline '+ai.name+'.');ai.trust-=0;return ['Declined.'];}
+  if(p.cash<o.price&&o.type!=='buy')return ['You cannot afford that.'];
+  if(o.type==='protect'){
+    const lent=grantProtection(p,ai,o.price);ai.trust+=1;
+    const m=ai.name+' lends you '+lent+' Might for three rounds.';log(m);return [m];
+  }
+  if(o.type==='jv'){
+    if(spaceUsed(p)>=SLOTS())return ['No building space.'];
+    if(p.cash<o.price||ai.cash<o.price)return ['Someone can no longer afford it.'];
+    makeJV(p,ai,o.price);
+    ai.trust+=1;const m='Joint venture signed with '+ai.name+'.';log(m);return [m];
+  }
+  if(o.type==='buy'){
+    const i=p.assets.findIndex(a=>a.uid===o.auid);if(i<0)return ['You no longer own that asset.'];
+    if(ai.cash<o.price)return [ai.name+' can no longer pay.'];
+    const a=p.assets.splice(i,1)[0];ai.assets.push(a);ai.cash-=o.price;p.cash+=o.price;ai.trust+=1;
+    const m='You sell '+a.name+' to '+ai.name+' for '+$m(o.price)+'.';log(m);return [m];
+  }
+  if(o.type==='martial'){
+    if(G.martial>0)return ['Martial law is already in force.'];
+    p.cash-=o.price;ai.cash+=o.price-K(5);G.martial=2;G.martialBy=ai.id;ai.trust+=1;
+    const m=ai.name+' declares martial law. Two city reactions of delayed riots.';log(m,'warn');return [m];
+  }
+  return [];
+}
+
+/* ---------- player deals ---------- */
+function protectionTerms(b,l){
+  const boost=LOAN[tierOf(b)];
+  const lent=Math.min(boost,Math.max(0,might(l)-2));
+  const base=Math.max(K(6),Math.round(netWorth(b)*.012));
+  return {boost,lent,base,min:Math.round(base*(l.trust<-1?1.6:1))};
+}
+function grantProtection(b,l,price){
+  const t=protectionTerms(b,l);
+  b.cash-=price;l.cash+=price;
+  b.tempSec={amt:2,rounds:3};
+  b.loans.push({amt:t.lent,rounds:3});l.loans.push({amt:-t.lent,rounds:3});
+  G.pacts.push({prot:b.id,by:l.id,rounds:3});
+  return t.lent;
+}
+function protectText(b,l){
+  const t=protectionTerms(b,l);
+  return 'You pay. For 3 rounds you borrow '+t.lent+' Might from them ('+t.boost+' at your size; they keep at least 2), your Detection is +2, and they will not attack you. Minimum '+$m(t.min)+'.';
+}
+function makeJV(p,ai,jc){
+  p.cash-=jc;ai.cash-=jc;
+  [p,ai].forEach(x=>x.assets.push({uid:uid(),cid:null,name:'Joint venture with '+(x===p?ai.name:p.name),type:'prop',cost:jc,inc:Math.round(jc*.3/G.mult),might:0,sec:0,adp:0,shield:0,upkeep:0,off:0}));
+}
+function evalDeal(m){
+  const p=me(),ai=F(+m.ai),pr=Math.round(+m.price);
+  if(!(pr>0))return {ok:false,msg:'Enter a price above zero.'};
+  const tr=clamp(ai.trust,-2,3);
+  if(m.type==='sell'){
+    const a=p.assets.find(x=>x.uid===+m.asset);if(!a)return {ok:false,msg:'Pick an asset.'};
+    const max=Math.round(a.cost*(.85+.05*tr));
+    if(spaceUsed(ai)>=SLOTS()&&a.type!=='svc')return {ok:false,msg:ai.name+' has no room for it.'};
+    if(ai.cash<pr+K(6))return {ok:false,msg:ai.name+' cannot afford that right now.'};
+    if(pr>max)return {ok:false,msg:ai.name+' will pay up to '+$m(max)+'.'};
+    p.assets.splice(p.assets.indexOf(a),1);ai.assets.push(a);p.cash+=pr;ai.cash-=pr;ai.trust+=1;
+    return {ok:true,msg:ai.name+' buys '+a.name+' for '+$m(pr)+'.'};
+  }
+  if(m.type==='buy'){
+    const a=ai.assets.find(x=>x.uid===+m.asset);if(!a)return {ok:false,msg:'Pick an asset.'};
+    const min=Math.ceil(a.cost*(1.45-.05*tr));
+    if(p.cash<pr)return {ok:false,msg:'You cannot afford '+$m(pr)+'.'};
+    if(a.type!=='svc'&&spaceUsed(p)>=SLOTS())return {ok:false,msg:'No building space.'};
+    if(pr<min)return {ok:false,msg:ai.name+' wants at least '+$m(min)+'.'};
+    ai.assets.splice(ai.assets.indexOf(a),1);p.assets.push(a);p.cash-=pr;ai.cash+=pr;ai.trust+=1;
+    return {ok:true,msg:'You buy '+a.name+' from '+ai.name+' for '+$m(pr)+'.'};
+  }
+  if(m.type==='protect'){
+    const t=protectionTerms(p,ai);
+    if(t.lent<1)return {ok:false,msg:ai.name+' has no Might to spare (they must keep 2).'};
+    if(p.cash<pr)return {ok:false,msg:'You cannot afford that.'};
+    if(pr<t.min)return {ok:false,msg:ai.name+' wants at least '+$m(t.min)+'.'};
+    const lent=grantProtection(p,ai,pr);ai.trust+=1;
+    return {ok:true,msg:ai.name+' lends you '+lent+' Might for three rounds, plus Detection +2. They will not attack you.'};
+  }
+  if(m.type==='jv'){
+    const jc=jvCost(p,ai);
+    if(p.cash<jc)return {ok:false,msg:'You need '+$m(jc)+'.'};
+    if(spaceUsed(p)>=SLOTS())return {ok:false,msg:'No building space.'};
+    if(ai.cash<jc*1.5||ai.trust<-1)return {ok:false,msg:ai.name+' is not interested.'};
+    makeJV(p,ai,jc);
+    ai.trust+=1;return {ok:true,msg:'Joint venture signed with '+ai.name+'. You each own a '+$m(jc)+' stake paying '+$m(Math.round(jc*.3))+' per round.'};
+  }
+  if(m.type==='martial'){
+    if(G.martial>0)return {ok:false,msg:'Martial law is already in force.'};
+    if(might(ai)<6)return {ok:false,msg:ai.name+' lacks the Might (6) for martial law.'};
+    if(p.cash<pr)return {ok:false,msg:'You cannot afford that.'};
+    if(pr<K(6))return {ok:false,msg:ai.name+' wants at least '+$m(K(6))+'.'};
+    p.cash-=pr;ai.cash+=pr-K(5);G.martial=2;G.martialBy=ai.id;ai.trust+=1;
+    return {ok:true,msg:ai.name+' imposes martial law. Riots wait two city reactions.'};
+  }
+  return {ok:false,msg:'Unknown deal.'};
+}
+function openDeal(type){
+  const ais=alive().filter(f=>!f.human);
+  if(!ais.length)return;
+  UI.modal={kind:'deal',type,ai:ais[0].id,asset:0,price:8,msg:''};
+  initDeal();
+}
+function initDeal(){
+  const m=UI.modal,p=me(),ai=F(+m.ai);
+  m.msg='';
+  if(m.type==='sell'){const a=p.assets[0];m.asset=a?a.uid:0;m.price=a?Math.floor(a.cost*.8):0;}
+  else if(m.type==='buy'){const a=ai.assets[0];m.asset=a?a.uid:0;m.price=a?Math.ceil(a.cost*1.4):0;}
+  else if(m.type==='protect')m.price=protectionTerms(p,ai).base;
+  else if(m.type==='jv')m.price=K(8);
+  else if(m.type==='martial')m.price=K(6);
+}
+
+/* ---------- art: original procedural portraits and skyline ---------- */
+function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function rng(seed){let a=hashStr(String(seed));return ()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const SKIN=['#f1c9a5','#e0ac85','#c68863','#a86b4a','#8a5236','#6b3f28','#f3d2b8','#d9a07a'];
+const HAIRC=['#1b1b22','#3a2a20','#6b4a2e','#c8c2b8','#e2d7c4','#b04a6e','#3f8f9a','#7a5cc8','#d58a3a'];
+const NAMES_F=['Mara','Ilse','Kenji','Dax','Noor','Viktor','Sable','Juno','Rafe','Ines','Tomas','Yara','Cass','Odile','Lenk','Priya'];
+const NAMES_L=['Voss','Kade','Arkwright','Okafor','Lindqvist','Tanaka','Mercer','Ruiz','Halloran','Novak','Sato','Brandt','Achterberg','Quill','Ferro','Iwu'];
+function ceoName(seed){const r=rng(seed+'ceo');return NAMES_F[Math.floor(r()*NAMES_F.length)]+' '+NAMES_L[Math.floor(r()*NAMES_L.length)];}
+const AV_CACHE={};
+function avatarSvg(seed,accent,kind,size){
+  const key=seed+'|'+accent+'|'+kind+'|'+size;if(AV_CACHE[key])return AV_CACHE[key];
+  const r=rng(seed),pick=a=>a[Math.floor(r()*a.length)];
+  const skin=pick(SKIN),hair=pick(HAIRC),id='g'+hashStr(key).toString(36);
+  const hx=32,hy=28,rx=11+r()*2.5,ry=13.5+r()*2;
+  const suit=kind==='crook'?pick(['#2a2530','#3a2a2a','#23302c']):kind==='citizen'?pick(['#4a5568','#5b4a3a','#3d5a5a','#6a4a5a']):pick(['#1e2230','#262a38','#2c2433']);
+  let body=`<path d="M8 64 C10 48 20 44 32 44 C44 44 54 48 56 64Z" fill="${suit}"/>`;
+  if(kind==='ceo')body+=`<path d="M27 45 L32 54 L37 45" fill="#e8e6e1"/><path d="M31 48 L32 58 L33 48Z" fill="${accent}"/>`;
+  if(kind==='citizen')body+=`<path d="M16 50 C20 40 44 40 48 50" fill="none" stroke="${suit}" stroke-width="6" opacity=".8"/>`;
+  if(kind==='crook')body+=`<path d="M20 47 L32 52 L44 47" stroke="${accent}" stroke-width="1.5" fill="none" opacity=".8"/>`;
+  const neck=`<rect x="28" y="38" width="8" height="8" fill="${skin}"/>`;
+  const head=`<ellipse cx="${hx}" cy="${hy}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="${skin}"/>`;
+  const top=hy-ry;
+  const hs=Math.floor(r()*6);let hairS='';
+  if(hs===0)hairS=`<path d="M${hx-rx-1} ${hy-2} C${hx-rx} ${top-4} ${hx+rx} ${top-4} ${hx+rx+1} ${hy-2} C${hx+rx-3} ${top+5} ${hx-rx+3} ${top+5} ${hx-rx-1} ${hy-2}Z" fill="${hair}"/>`;
+  else if(hs===1)hairS=`<rect x="${hx-3}" y="${top-6}" width="6" height="14" rx="2" fill="${accent}"/>`;
+  else if(hs===2)hairS=`<path d="M${hx-rx-2} ${hy+10} C${hx-rx-4} ${top-6} ${hx+rx+4} ${top-6} ${hx+rx+2} ${hy+10} L${hx+rx-2} ${hy-2} C${hx+rx-4} ${top+4} ${hx-rx+4} ${top+4} ${hx-rx+2} ${hy-2}Z" fill="${hair}"/>`;
+  else if(hs===3)hairS=`<path d="M${hx-rx} ${hy-4} C${hx-rx+2} ${top-3} ${hx+rx+4} ${top-2} ${hx+rx} ${hy-6} L${hx-rx+4} ${top+6}Z" fill="${hair}"/>`;
+  else if(hs===4)hairS=`<path d="M${hx-rx-1} ${hy-1} C${hx-rx-1} ${top-2} ${hx+rx+1} ${top-2} ${hx+rx+1} ${hy-1} L${hx+rx} ${hy+6} L${hx+rx-2} ${hy-3} C${hx+rx-4} ${top+4} ${hx-rx+4} ${top+4} ${hx-rx+2} ${hy-3} L${hx-rx} ${hy+6}Z" fill="${hair}"/>`;
+  const ey=hy-1;const es=Math.floor(r()*4);let eyes='';
+  if(es===0)eyes=`<rect x="${hx-rx+1}" y="${ey-2.5}" width="${2*rx-2}" height="5" rx="2.5" fill="${accent}" opacity=".9"/><rect x="${hx-rx+3}" y="${ey-1.5}" width="${2*rx-10}" height="1.2" fill="#fff" opacity=".55"/>`;
+  else if(es===1)eyes=`<circle cx="${hx-4.5}" cy="${ey}" r="1.6" fill="#1a1a22"/><circle cx="${hx+4.5}" cy="${ey}" r="2.6" fill="none" stroke="${accent}" stroke-width="1.4"/><circle cx="${hx+4.5}" cy="${ey}" r="1.1" fill="${accent}"/>`;
+  else eyes=`<circle cx="${hx-4.5}" cy="${ey}" r="1.6" fill="#1a1a22"/><circle cx="${hx+4.5}" cy="${ey}" r="1.6" fill="#1a1a22"/><path d="M${hx-7} ${ey-4} l4 -1 M${hx+3} ${ey-5} l4 1" stroke="${hair}" stroke-width="1.3"/>`;
+  const mouth=r()<.5?`<path d="M${hx-3.5} ${hy+7.5} Q${hx} ${hy+9} ${hx+3.5} ${hy+7.5}" stroke="#5a2f2a" stroke-width="1.2" fill="none"/>`:`<path d="M${hx-3} ${hy+8} L${hx+3} ${hy+8}" stroke="#5a2f2a" stroke-width="1.2"/>`;
+  let extra='';
+  if(r()<.55)extra+=`<path d="M${hx-rx+1} ${hy+2} l-3 0 l0 6" stroke="${accent}" stroke-width="1" fill="none" opacity=".85"/><circle cx="${hx-rx-2}" cy="${hy+8}" r="1" fill="${accent}"/>`;
+  if(kind==='crook'&&r()<.6)extra+=`<path d="M${hx-rx+1} ${hy+3} Q${hx} ${hy+14} ${hx+rx-1} ${hy+3} L${hx+rx-1} ${hy+9} Q${hx} ${hy+18} ${hx-rx+1} ${hy+9}Z" fill="${pick(['#1b1b22','#5a1f2a','#20403a'])}"/>`;
+  if(kind==='crook'&&r()<.5)extra+=`<path d="M${hx+3} ${hy-6} l4 9" stroke="#8a3a3a" stroke-width="1.2"/>`;
+  const s=size||44;
+  const svg=`<svg class="av" width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${accent}" stop-opacity=".45"/><stop offset="1" stop-color="#1a1d2a" stop-opacity="1"/></linearGradient></defs><rect width="64" height="64" rx="10" fill="url(#${id})"/><path d="M0 52 L64 40" stroke="${accent}" stroke-opacity=".25" stroke-width="10"/>${body}${neck}${head}${hairS}${eyes}${mouth}${extra}</svg>`;
+  AV_CACHE[key]=svg;return svg;
+}
+const FCOL=['#5ee0d3','#ffc36b','#b59bff','#ff6b9a'];
+const PORTRAIT_FS=`
+precision highp float;
+uniform vec2 uRes;
+uniform vec3 uSkin,uHair,uSuit,uAcc,uBg;
+uniform float uHairStyle,uEye,uMask,uHood,uSeed,uJaw,uW,uKind,uImpl,uYaw;
+float sdEll(vec3 p,vec3 r){float k0=length(p/r);float k1=length(p/(r*r));return k0*(k0-1.0)/k1;}
+float sdCap(vec3 p,vec3 a,vec3 b,float r){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*h)-r;}
+float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+float smax(float a,float b,float k){return -smin(-a,-b,k);}
+float sdBox(vec3 p,vec3 b){vec3 q=abs(p)-b;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.);}
+vec2 U(vec2 a,vec2 b){return a.x<b.x?a:b;}
+vec2 map(vec3 p){
+  float c=cos(uYaw),s=sin(uYaw);p.xz=mat2(c,-s,s,c)*p.xz;
+  vec3 h=p-vec3(0.,.42,0.);
+  float W=uW;
+  float cran=sdEll(h-vec3(0.,.05,-.03),vec3(.27*W,.285,.295));
+  float jaw=sdEll(h-vec3(0.,-.115,.03),vec3(.205*W*uJaw,.185,.22));
+  jaw=smin(jaw,sdEll(h-vec3(0.,-.22,.12),vec3(.07*uJaw,.06,.07)),.06);
+  float head=smin(cran,jaw,.12);
+  head=smin(head,sdEll(h-vec3(0.,.085,.2),vec3(.19*W,.035,.07)),.04);
+  head=smin(head,sdCap(h,vec3(0.,.02,.26),vec3(0.,-.06,.305),.032),.045);
+  head=smin(head,sdEll(vec3(abs(h.x)-.255*W,h.y-.0,h.z+.02),vec3(.035,.065,.03)),.02);
+  head=smin(head,sdEll(vec3(abs(h.x)-.12*W,h.y+.06,h.z-.17),vec3(.07,.05,.06)),.05);
+  vec3 ep=vec3(abs(h.x)-.09*W,h.y-.025,h.z-.22);
+  head=smax(head,-(length(ep)-.045),.02);
+  vec2 res=vec2(head,1.);
+  float lips=sdEll(h-vec3(0.,-.145,.245),vec3(.055,.017,.03));
+  res=U(res,vec2(lips,10.));
+  if(uEye<.5){
+    float band=abs(sdEll(h-vec3(0.,.03,.0),vec3(.285*W,.29,.30)))-.014;
+    band=smax(band,abs(h.y-.035)-.048,.01);band=smax(band,-(h.z-.02),.02);
+    res=U(res,vec2(band,5.));
+  }else{
+    float eyes=length(ep-vec3(0.,0.,-.008))-.036;
+    res=U(res,vec2(eyes,6.));
+  }
+  if(uImpl>.5){
+    float im=sdCap(h,vec3(-.262*W,.13,.06),vec3(-.25*W,-.03,.13),.011);
+    im=min(im,length(h-vec3(-.268*W,.13,.06))-.022);
+    res=U(res,vec2(im,7.));
+  }
+  float brow=sdCap(vec3(abs(h.x),h.y,h.z),vec3(.04*W,.1,.268),vec3(.13*W,.108,.242),.016);
+  if(uHood<.5||true)res=U(res,vec2(brow,2.));
+  float hs=uHairStyle;
+  if(hs>.5&&uHood<.5){
+    float shell=sdEll(h-vec3(0.,.075,-.03),vec3(.29*W,.31,.315));
+    shell+=.004*sin(atan(h.x,h.z)*38.+h.y*12.)*smoothstep(.0,.2,h.y+.1);
+    float cut=h.y-(.03+.5*h.z);
+    float hair=smax(shell,-cut,.03);
+    if(hs>1.5&&hs<2.5){hair=1e3;hair=min(hair,sdBox(h-vec3(0.,.31,-.03),vec3(.032,.07,.24))-.03);hair=smin(hair,smax(shell-.004,-cut,.03)+.006,.01);}
+    if(hs>2.5&&hs<3.5){hair=smin(hair,sdBox(vec3(abs(h.x)-.245*W,h.y+.13,h.z+.07),vec3(.04,.22,.16))-.05,.06);}
+    if(hs>3.5&&hs<4.5){hair=smin(hair,sdEll(h-vec3(0.,.29,.12),vec3(.2*W,.095,.17)),.06);}
+    if(hs>4.5){hair=smin(hair,length(h-vec3(0.,.3,-.24))-.1,.05);}
+    res=U(res,vec2(hair,2.));
+  }
+  float neck=sdCap(p,vec3(0.,-.05,-.02),vec3(0.,.25,-.01),.105);
+  res=U(res,vec2(neck,1.));
+  float torso=sdBox(p-vec3(0.,-.48,-.03),vec3(.36,.34,.17))-.12;
+  torso=smin(torso,sdCap(p,vec3(-.36,-.17,-.04),vec3(.36,-.17,-.04),.115),.12);
+  torso=smin(torso,sdCap(p,vec3(0.,-.06,-.02),vec3(0.,.02,-.02),.14),.06);
+  res=U(res,vec2(torso,3.));
+  if(uMask>.5){
+    float m=abs(sdEll(h-vec3(0.,-.1,.03),vec3(.225*W,.2,.245)))-.016;
+    m=smax(m,h.y+.02,.02);m=smax(m,-(h.z+.02),.02);
+    res=U(res,vec2(m,8.));
+  }
+  if(uHood>.5){
+    float hd=abs(sdEll(h-vec3(0.,.04,-.05),vec3(.345*W,.385,.37)))-.03;
+    hd=smax(hd,h.z-.13-.25*max(0.,-h.y),.05);
+    hd=smin(hd,torso+.0,.0);
+    res=U(res,vec2(hd,9.));
+  }
+  return res;
+}
+vec3 nrm(vec3 p){vec2 e=vec2(.0007,-.0007);return normalize(e.xyy*map(p+e.xyy).x+e.yyx*map(p+e.yyx).x+e.yxy*map(p+e.yxy).x+e.xxx*map(p+e.xxx).x);}
+float shadow(vec3 ro,vec3 rd){float r=1.,t=.02;for(int i=0;i<32;i++){float h=map(ro+rd*t).x;r=min(r,10.*h/t);t+=clamp(h,.01,.12);if(r<.002||t>2.5)break;}return clamp(r,0.,1.);}
+float ao(vec3 p,vec3 n){float o=0.,s=1.;for(int i=1;i<6;i++){float d=.025*float(i);o+=(d-map(p+n*d).x)*s;s*=.75;}return clamp(1.-2.5*o,0.,1.);}
+float h21(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1))+uSeed*13.7)*45758.5);}
+vec3 bg(vec2 uv){
+  vec3 c=mix(uBg*.6,uBg+uAcc*.18,smoothstep(-.6,.9,uv.y));
+  for(int i=0;i<14;i++){float fi=float(i);vec2 cp=vec2(h21(vec2(fi,1.))*2.2-1.1,h21(vec2(fi,2.))*1.6-.7);
+    float r=.04+.1*h21(vec2(fi,3.));float d=length(uv-cp);
+    vec3 bc=mix(mix(vec3(.31,.82,.77),vec3(.88,.38,.6),step(.5,h21(vec2(fi,4.)))),vec3(.94,.72,.38),step(.78,h21(vec2(fi,5.))));
+    c+=bc*.22*smoothstep(r,r*.55,d)*(.4+.6*h21(vec2(fi,6.)));}
+  return c;
+}
+void main(){
+  vec2 uv=(gl_FragCoord.xy*2.-uRes)/uRes.y;
+  vec3 ro=vec3(0.,.27,2.15),rd=normalize(vec3(uv*.31,-1.));
+  float t=1.2;vec2 h=vec2(0.);bool hit=false;
+  for(int i=0;i<110;i++){h=map(ro+rd*t);if(h.x<.0006){hit=true;break;}t+=h.x*.9;if(t>3.6)break;}
+  vec3 col=bg(uv);
+  if(hit){
+    vec3 p=ro+rd*t,n=nrm(p);float m=h.y;
+    vec3 L1=normalize(vec3(-.55,.55,.75)),L2=normalize(vec3(.75,.35,-.6)),L3=normalize(vec3(.7,-.1,.6));
+    float sh=shadow(p+n*.003,L1),oc=ao(p,n);
+    float fr=pow(1.-max(dot(n,-rd),0.),4.);
+    vec3 base=uSkin;float spec=.18,shine=28.,emis=0.,metal=0.;
+    vec3 q=p;float c=cos(uYaw),s=sin(uYaw);q.xz=mat2(c,-s,s,c)*q.xz;
+    if(m<1.5){base=uSkin;}
+    else if(m<2.5){base=uHair;spec=.35;shine=60.;}
+    else if(m<3.5){
+      base=uSuit;spec=.22;shine=14.;
+      float v=q.y+.02;float w=.13*(1.+v/.3);
+      float lap=abs(abs(q.x)-w);if(uKind<.5&&q.z>.05&&lap<.05&&v<.0&&abs(q.x)>w){base=uSuit*1.6;spec=.3;}
+      if(uKind<.5&&q.z>.05&&abs(q.x)<w&&v<0.){base=vec3(.92,.91,.88);if(abs(q.x)<.028&&v<-.035){base=uAcc*.9;spec=.4;}}
+      if(uKind<.5&&q.z>.05&&abs(q.x-.2)<.018&&abs(v+.12)<.018){base=uAcc;emis=1.2;}
+      if(uKind>.5&&uKind<1.5&&abs(abs(q.x)-w)<.012&&v<0.&&q.z>.05){base=uAcc;emis=.5;}
+      if(uKind>1.5){base=uSuit*1.1;}
+    }
+    else if(m<5.5){base=uAcc*.15;spec=1.2;shine=90.;emis=.9;metal=1.;}
+    else if(m<6.5){
+      vec3 hp=q-vec3(0.,.42,0.);vec3 ec=vec3(sign(hp.x)*.093*uW,.025,.21);
+      vec3 d=normalize(hp-ec);float z=d.z;base=vec3(.93,.92,.9);spec=.9;shine=120.;
+      vec3 iris=mix(vec3(.25,.16,.1),uAcc,.35+.4*step(.5,fract(uSeed*7.)));
+      if(z>.86)base=iris;if(z>.955)base=vec3(.02);
+    }
+    else if(m<7.5){base=uAcc;emis=2.2;}
+    else if(m<8.5){base=vec3(.05,.05,.06);spec=.25;shine=30.;if(abs(q.y-.32)<.006)base=uAcc,emis=1.;}
+    else if(m<9.5){base=uSuit*1.15;spec=.08;}
+    else{base=uSkin*vec3(.78,.55,.55);spec=.3;}
+    float d1=max(dot(n,L1),0.);
+    vec3 dif;
+    if(m<1.5||m>9.5){float w=max((dot(n,L1)+.35)/1.35,0.);dif=vec3(1.,.93,.86)*1.55*w*mix(.35,1.,sh);dif+=vec3(.9,.25,.15)*.12*smoothstep(.0,.4,w)*(1.-smoothstep(.4,.9,w));}
+    else dif=vec3(1.,.93,.86)*1.55*d1*sh;
+    vec3 rim=uAcc*2.2*pow(max(dot(n,L2),0.),1.5)*(.4+fr);
+    vec3 fill=vec3(.45,.55,.9)*.35*max(dot(n,L3)*.5+.5,0.);
+    vec3 amb=mix(uBg*.5,uBg+uAcc*.2,n.y*.5+.5)*.6;
+    col=base*(dif+fill+amb)*oc+rim*base*.9+rim*.12;
+    vec3 hv=normalize(L1-rd);col+=spec*pow(max(dot(n,hv),0.),shine)*sh*vec3(1.,.95,.9);
+    if(metal>.5){vec3 r=reflect(rd,n);col=mix(col,bg(r.xy*.8)*1.4+uAcc*.25,.55+.4*fr);col+=uAcc*emis*.35*(.6+.4*sin(q.x*60.));}
+    col+=base*emis;
+    col=mix(col,bg(uv),smoothstep(2.2,3.4,t)*.0);
+  }
+  col*=1.-.35*dot(uv*.55,uv*.55);
+  col=(col*(2.51*col+.03))/(col*(2.43*col+.59)+.14);
+  col=pow(clamp(col,0.,1.),vec3(1./2.2));
+  col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9,78.2)))*43758.)-.5)*.02;
+  gl_FragColor=vec4(col,1.);
+}`;
+const Portraits=(function(){
+  let gl=null,cv=null,prog=null,loc={},failed=false;const SZ=320;
+  function init(){
+    if(gl||failed)return !!gl;
+    try{
+      cv=document.createElement('canvas');cv.width=SZ;cv.height=SZ;
+      gl=cv.getContext('webgl',{preserveDrawingBuffer:true,antialias:false});
+      if(!gl){failed=true;return false;}
+      const vs=gl.createShader(gl.VERTEX_SHADER);gl.shaderSource(vs,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}');gl.compileShader(vs);
+      const fs=gl.createShader(gl.FRAGMENT_SHADER);gl.shaderSource(fs,PORTRAIT_FS);gl.compileShader(fs);
+      if(!gl.getShaderParameter(fs,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(fs));failed=true;gl=null;return false;}
+      prog=gl.createProgram();gl.attachShader(prog,vs);gl.attachShader(prog,fs);gl.linkProgram(prog);gl.useProgram(prog);
+      const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+      const al=gl.getAttribLocation(prog,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+      ['uRes','uSkin','uHair','uSuit','uAcc','uBg','uHairStyle','uEye','uMask','uHood','uSeed','uJaw','uW','uKind','uImpl','uYaw'].forEach(n=>loc[n]=gl.getUniformLocation(prog,n));
+      return true;
+    }catch(e){failed=true;gl=null;return false;}
+  }
+  const hex=h=>{h=h.replace('#','');return [parseInt(h.slice(0,2),16)/255,parseInt(h.slice(2,4),16)/255,parseInt(h.slice(4,6),16)/255].map(x=>Math.pow(x,2.2));};
+  function draw(P){
+    if(!init())return null;
+    gl.viewport(0,0,SZ,SZ);
+    gl.uniform2f(loc.uRes,SZ,SZ);
+    ['uSkin','uHair','uSuit','uAcc','uBg'].forEach(k=>gl.uniform3fv(loc[k],hex(P[k])));
+    ['uHairStyle','uEye','uMask','uHood','uSeed','uJaw','uW','uKind','uImpl','uYaw'].forEach(k=>gl.uniform1f(loc[k],P[k]));
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    return cv.toDataURL('image/jpeg',.9);
+  }
+  return {draw,ok:()=>init()};
+})();
+
+function paintSkyline(u,martial,W,H){
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const r=rng('cc-skyline-v2'),heat=Math.min(1,u/10);
+  const mixc=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+  const css=a=>'rgb('+a.join(',')+')';
+  const top=mixc([28,30,62],[60,18,40],heat),mid=mixc([92,58,120],[170,52,60],heat),low=mixc([236,140,120],[255,120,60],heat);
+  let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,css(top));g.addColorStop(.62,css(mid));g.addColorStop(1,css(low));x.fillStyle=g;x.fillRect(0,0,W,H);
+  // stars / moon
+  x.fillStyle='rgba(255,255,255,'+(0.5-heat*.4)+')';for(let i=0;i<70;i++){x.fillRect(r()*W,r()*H*.4,1.2,1.2);}
+  const mg=x.createRadialGradient(W*.82,H*.2,0,W*.82,H*.2,H*.25);mg.addColorStop(0,'rgba(255,236,210,'+(.9-heat*.5)+')');mg.addColorStop(.2,'rgba(255,220,190,'+(.5-heat*.3)+')');mg.addColorStop(1,'rgba(255,200,180,0)');x.fillStyle=mg;x.fillRect(0,0,W,H);
+  const layers=[{c:mixc([70,62,110],[110,50,70],heat),fog:.0,minH:.25,maxH:.55,win:.12,w:[30,70]},{c:mixc([44,40,78],[70,30,50],heat),fog:.0,minH:.35,maxH:.75,win:.25,w:[40,90]},{c:[22,22,40],fog:0,minH:.4,maxH:.82,win:.38,w:[50,120]}];
+  const signs=['#4fd1c5','#e0609a','#a58cf0','#f0b960'];const tops=[];
+  layers.forEach((L,li)=>{
+    let px=-20;
+    while(px<W){
+      const w=L.w[0]+r()*(L.w[1]-L.w[0]),h=H*(L.minH+r()*(L.maxH-L.minH)),y=H-h;
+      x.fillStyle=css(L.c);
+      if(r()<.25&&li>0){x.beginPath();x.moveTo(px,H);x.lineTo(px,y+20);x.lineTo(px+w/2,y);x.lineTo(px+w,y+20);x.lineTo(px+w,H);x.fill();}
+      else x.fillRect(px,y,w,h);
+      if(li===2&&r()<.35){x.fillRect(px+w/2-1.5,y-26,3,26);x.save();x.shadowColor='#ff4d6d';x.shadowBlur=10;x.fillStyle='#ff6b81';x.beginPath();x.arc(px+w/2,y-26,2.6,0,7);x.fill();x.restore();}
+      // windows
+      const ws=li===2?7:5,gap=li===2?11:8;
+      for(let wy=y+8;wy<H-4;wy+=gap)for(let wx=px+5;wx<px+w-ws-3;wx+=gap){
+        if(r()<L.win*(1-heat*.45)){x.fillStyle=r()<.75?'rgba(255,214,150,'+(.35+r()*.5)+')':'rgba(140,230,240,'+(.35+r()*.5)+')';x.fillRect(wx,wy,ws,ws*.8);}
+      }
+      if(li===2&&r()<.3){const sw=Math.min(w-12,70),sy=y+14+r()*40,sc=signs[Math.floor(r()*4)];x.save();x.shadowColor=sc;x.shadowBlur=18;x.fillStyle=sc;x.globalAlpha=.85;x.fillRect(px+6,sy,sw,10);x.globalAlpha=1;x.restore();}
+      if(li===2&&r()<.12){const bw=w*.7,bh=h*.22,bx=px+w*.15,by=y+h*.15,sc=signs[Math.floor(r()*4)];x.save();const bg2=x.createLinearGradient(bx,by,bx+bw,by+bh);bg2.addColorStop(0,sc);bg2.addColorStop(1,'rgba(30,30,60,.4)');x.globalAlpha=.55;x.fillStyle=bg2;x.shadowColor=sc;x.shadowBlur=24;x.fillRect(bx,by,bw,bh);x.restore();}
+      if(li===2)tops.push([px+w/2,y]);
+      px+=w+(li===2?4:2);
+    }
+    // haze between layers
+    const hz=x.createLinearGradient(0,H*.45,0,H);hz.addColorStop(0,'rgba('+low.join(',')+',0)');hz.addColorStop(1,'rgba('+low.join(',')+','+(li<2?.18:.05)+')');x.fillStyle=hz;x.fillRect(0,0,W,H);
+  });
+  // flying cars
+  for(let i=0;i<10;i++){const fx=r()*W,fy=H*(.15+r()*.4);x.save();x.shadowColor='#fff';x.shadowBlur=8;x.fillStyle=r()<.5?'#ffe7c2':'#ff6b81';x.fillRect(fx,fy,6,2);x.globalAlpha=.25;x.fillRect(fx-30,fy+.5,30,1);x.restore();}
+  // searchlights
+  if(martial){x.save();x.globalCompositeOperation='lighter';[[W*.18,-0.35],[W*.7,0.3]].forEach(([bx,a])=>{const gg=x.createLinearGradient(bx,H,bx+Math.sin(a)*H,0);gg.addColorStop(0,'rgba(210,235,255,.28)');gg.addColorStop(1,'rgba(210,235,255,0)');x.fillStyle=gg;x.beginPath();x.moveTo(bx-6,H);x.lineTo(bx+Math.sin(a)*H*1.2-50,-10);x.lineTo(bx+Math.sin(a)*H*1.2+50,-10);x.lineTo(bx+6,H);x.fill();});x.restore();}
+  // fires & smoke
+  const fr=rng('cc-fires'),n=Math.max(0,u-4)*2;
+  for(let i=0;i<n&&tops.length;i++){const t=tops[Math.floor(fr()*tops.length)];
+    for(let k=0;k<6;k++){x.fillStyle='rgba(60,50,70,'+(.18-k*.02)+')';x.beginPath();x.arc(t[0]-k*8+fr()*10,t[1]-12-k*18,10+k*6,0,7);x.fill();}
+    x.save();x.globalCompositeOperation='lighter';const fg=x.createRadialGradient(t[0],t[1],0,t[0],t[1],28);fg.addColorStop(0,'rgba(255,230,140,.95)');fg.addColorStop(.35,'rgba(255,120,40,.7)');fg.addColorStop(1,'rgba(255,60,20,0)');x.fillStyle=fg;x.beginPath();x.arc(t[0],t[1],28,0,7);x.fill();x.restore();}
+  // rain
+  x.strokeStyle='rgba(200,220,255,.08)';x.lineWidth=1;for(let i=0;i<220;i++){const rx=r()*W,ry=r()*H;x.beginPath();x.moveTo(rx,ry);x.lineTo(rx-3,ry+12);x.stroke();}
+  const vg=x.createLinearGradient(0,H*.75,0,H);vg.addColorStop(0,'rgba(15,16,30,0)');vg.addColorStop(1,'rgba(15,16,30,.55)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+  return cv.toDataURL('image/jpeg',.88);
+}
+
+const PORT={},PQ=[];let PBUSY=false;
+const canGL=()=>typeof document!=='undefined'&&document.createElement&&typeof document.querySelectorAll==='function';
+function portraitParams(seed,accent,kind){
+  const r=rng(seed+'|3d'),pick=a=>a[Math.floor(r()*a.length)];
+  const K=kind==='crook'?1:kind==='citizen'?2:0;
+  const P={uSkin:pick(SKIN),uHair:pick(HAIRC),uAcc:accent,uBg:'#1d2132',uSeed:r(),uJaw:.88+r()*.16,uW:.93+r()*.1,uKind:K,uImpl:r()<.5?1:0,uYaw:(r()<.5?-1:1)*(.14+r()*.22)};
+  P.uSuit=K===0?pick(['#2a3048','#30283a','#22333a','#3a3030','#1f2a40']):K===1?pick(['#2a2530','#3a2a2a','#23302c','#1b1b22']):pick(['#4a5568','#5b4a3a','#3d5a5a','#6a4a5a','#4a4a70']);
+  P.uHairStyle=Math.floor(r()*6);P.uEye=r()<(K===0?.3:.2)?0:1;
+  P.uMask=K===1&&r()<.55?1:0;P.uHood=(K===2&&r()<.4)||(K===1&&r()<.25)?1:0;
+  return P;
+}
+function pumpPortraits(){
+  if(PBUSY||!PQ.length)return;PBUSY=true;
+  setTimeout(()=>{
+    const job=PQ.shift();PBUSY=false;
+    if(job&&!PORT[job.key]){
+      let url=null;try{url=Portraits.draw(job.P);}catch(e){url=null;}
+      PORT[job.key]=url||'none';
+      if(url)document.querySelectorAll('[data-pk="'+job.key+'"]').forEach(el=>{el.innerHTML='<img alt="" src="'+url+'">';});
+    }
+    pumpPortraits();
+  },16);
+}
+function avatar(seed,accent,kind,size){
+  const key=hashStr(seed+'|'+accent+'|'+kind).toString(36);
+  const s=size||44;
+  const st=`style="width:${s}px;height:${s}px"`;
+  if(PORT[key]&&PORT[key]!=='none')return `<span class="av3${s>=60?' big':''}" data-pk="${key}" ${st}><img alt="" src="${PORT[key]}"></span>`;
+  if(canGL()&&!PORT[key]&&!PQ.some(j=>j.key===key)){PQ.push({key,P:portraitParams(seed,accent,kind)});pumpPortraits();}
+  return `<span class="av3${s>=60?' big':''}" data-pk="${key}" ${st}>${avatarSvg(seed,accent,kind,s)}</span>`;
+}
+const firmAv=(f,size)=>avatar(f.name+'#'+f.id,FCOL[f.color],'ceo',size);
+const crookAv=(c,size)=>avatar(c.name,'#ff9b5e','crook',size);
+const CIT_ROLES=['Dock worker, Pier District','Night-shift nurse','Street vendor, East Side','Delivery rider','Retired teacher','Tenant organizer','Line cook','Bus driver','Data annotator','Student'];
+function citizen(seed){const r=rng(seed+'cit');return {role:CIT_ROLES[Math.floor(r()*CIT_ROLES.length)],av:avatar(seed+'cit','#8ec5ff','citizen',64)};}
+let SKY={key:'',svg:''};
+const SKYP={};
+function skyImg(cls){
+  const u=G?G.unrest:0,m=!!(G&&G.martial>0),key=u+'|'+m;
+  if(!SKYP[key]&&canGL()){try{SKYP[key]=paintSkyline(u,m,1600,340);}catch(e){SKYP[key]='none';}}
+  if(SKYP[key]&&SKYP[key]!=='none')return `<img class="${cls||''}" alt="" src="${SKYP[key]}">`;
+  return skyline();
+}
+function skyline(){
+  const u=G?G.unrest:0,key=u+'|'+(G&&G.martial>0)+'|'+(G&&G.unrestRound);
+  if(SKY.key===key)return SKY.svg;
+  const r=rng('complete-capitalism-city'),W=1000,H=130;
+  const heat=u/10;
+  const skyTop=`rgb(${Math.round(36+70*heat)},${Math.round(44-10*heat)},${Math.round(78-30*heat)})`;
+  const skyBot=`rgb(${Math.round(70+150*heat)},${Math.round(60+20*heat)},${Math.round(110-60*heat)})`;
+  let back='',front='',win='',fire='';
+  let x=0;while(x<W){const w=22+r()*40,h=30+r()*60;back+=`<rect x="${x.toFixed(0)}" y="${(H-h).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="#2a2f45"/>`;x+=w+2;}
+  x=0;const tops=[];
+  while(x<W){const w=30+r()*55,h=45+r()*80,y=H-h;front+=`<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="#1c2033"/>`;
+    if(r()<.3)front+=`<rect x="${(x+w/2-1).toFixed(0)}" y="${(y-14).toFixed(0)}" width="2" height="14" fill="#1c2033"/><circle cx="${(x+w/2).toFixed(0)}" cy="${(y-14).toFixed(0)}" r="2" fill="#e0609a"/>`;
+    for(let wy=y+6;wy<H-6;wy+=9)for(let wx=x+5;wx<x+w-6;wx+=8){if(r()<.42-heat*.2)win+=`<rect x="${wx.toFixed(0)}" y="${wy.toFixed(0)}" width="4" height="4" fill="${r()<.8?'#f0d9a0':'#7fd8e8'}" opacity="${(.5+r()*.4).toFixed(2)}"/>`;}
+    if(r()<.25){const sw=Math.min(w-8,34);front+=`<rect x="${(x+4).toFixed(0)}" y="${(y+8).toFixed(0)}" width="${sw.toFixed(0)}" height="9" rx="2" fill="${['#4fd1c5','#e0609a','#a58cf0','#f0b960'][Math.floor(r()*4)]}" opacity=".75"/>`;}
+    tops.push([x+w/2,y]);x+=w+3;}
+  const fires=Math.max(0,u-4)*2;
+  const fr=rng('fires');
+  for(let i=0;i<fires&&tops.length;i++){const t=tops[Math.floor(fr()*tops.length)];fire+=`<ellipse cx="${t[0].toFixed(0)}" cy="${t[1].toFixed(0)}" rx="9" ry="6" fill="#ff7a3d" opacity=".75"/><ellipse cx="${t[0].toFixed(0)}" cy="${(t[1]-3).toFixed(0)}" rx="5" ry="4" fill="#ffd36b"/><path d="M${t[0].toFixed(0)} ${(t[1]-6).toFixed(0)} C${(t[0]-14).toFixed(0)} ${(t[1]-30).toFixed(0)} ${(t[0]+16).toFixed(0)} ${(t[1]-40).toFixed(0)} ${(t[0]-4).toFixed(0)} ${(t[1]-70).toFixed(0)}" stroke="#55506a" stroke-width="10" opacity=".35" fill="none"/>`;}
+  let lights='';
+  if(G&&G.martial>0)lights=`<path d="M120 130 L260 0 L300 0Z" fill="#cfe8ff" opacity=".12"/><path d="M820 130 L660 0 L700 0Z" fill="#cfe8ff" opacity=".12"/>`;
+  const svg=`<svg class="sky" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${skyTop}"/><stop offset="1" stop-color="${skyBot}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#skyg)"/><circle cx="860" cy="30" r="16" fill="#f5e6c8" opacity="${(.6-heat*.4).toFixed(2)}"/>${lights}${back}${front}${win}${fire}</svg>`;
+  SKY={key,svg};return svg;
+}
+
+/* ---------- views ---------- */
+function setupView(){
+  const S=Object.keys(STR).map(k=>`<button class="choice ${SETUP.strength===k?'sel':''}" data-act="pick-str" data-v="${k}"><b>${STR[k].name}</b><span class="mono dim" style="font-size:11px;text-transform:uppercase;letter-spacing:.06em">${STR[k].tag}</span><br><span>${STR[k].desc}</span></button>`).join('');
+  const modes=[['multi','Shared megacorps','Everyone at or above the line when a round ends wins together.'],['single','Single megacorp','The richest firm past the line takes the city alone.'],['last','Last solvent','Survive. Bankruptcy and buyouts decide it.']];
+  const speeds=Object.keys(SPEED);
+  return `<div class="hero" style="margin-top:6px">${skyImg('heroimg')}<div class="hero-in">
+    <p class="eyebrow">Playable prototype · you vs three AI megacorp hopefuls</p>
+    <h1>Complete<br><span>Capitalism</span></h1>
+    <p class="lede">One city, no regulators. Your mid-sized company needs to become a megacorp. Buy the city's assets, buy its police, and keep it from burning down just long enough to profit from it.</p>
+  </div></div>
+  <div class="setup-grid">
+    <div class="panel"><label class="l" for="cname">Your company</label><div class="who">${avatar((SETUP.name||'Northgate Consolidated')+'#0',FCOL[0],'ceo',72)}<input id="cname" class="field" data-field="s.name" maxlength="28" value="${esc(SETUP.name)}"></div><p class="note" style="margin-top:8px">Your rivals and the city's crime bosses will be waiting.</p><div class="facerow">${['Halcyon Group','Obsidian Meridian','Vantablack Logistics'].map((n,i)=>`<div class="face">${avatar(n+'#'+(i+1),FCOL[i+1],'ceo',72)}<span>Rival CEO</span></div>`).join('')}${CROOK_DEFS.map(d=>`<div class="face">${avatar(d.name,'#ff9b5e','crook',72)}<span>${esc(d.name)}</span></div>`).join('')}</div></div>
+    <div class="panel"><label class="l">Core Strength</label><div class="choices">${S}</div></div>
+    <div class="panel"><label class="l">Victory rule <span class="dim" style="font-size:13px;letter-spacing:0;text-transform:none;font-family:var(--body)">(still an open design question, so try each)</span></label>
+      <div class="choices">${modes.map(m=>`<button class="choice ${SETUP.mode===m[0]?'sel':''}" data-act="pick-mode" data-v="${m[0]}"><b>${m[1]}</b><span>${m[2]}</span></button>`).join('')}</div></div>
+    <div class="panel"><label class="l">Game speed</label>
+      <div class="choices">${speeds.map(k=>`<button class="choice ${SETUP.speed===k?'sel':''}" data-act="pick-speed" data-v="${k}"><b>${SPEED[k].name}</b><span>${SPEED[k].desc}</span></button>`).join('')}</div>
+      <p class="note" style="margin-top:8px">The goal is always a $1T market cap. Games also end after round ${MAXR}; the richest firm wins.</p></div>
+    <div class="footer-actions" style="justify-content:space-between"><button class="btn" data-act="rules">How it plays</button><button class="btn go" data-act="start">Open for business</button></div>
+  </div>${modalView()}`;
+}
+
+function gaugeView(){
+  let cells='';
+  for(let i=1;i<=MAXU;i++){
+    const z=i<=4?'z1':i<=7?'z2':i<=9?'z3':'z4';
+    cells+=`<div class="cell ${z} ${i<=G.unrest?'on':''} ${i===TRIG?'trig':''}"></div>`;
+  }
+  const b=[];
+  if(G.unrestRound)b.push('<span class="badge hot">Income halved</span>');
+  if(G.martial>0)b.push('<span class="badge warn">Martial law · '+G.martial+' left</span>');
+  b.push(G.econ>1?'<span class="badge good">Boom +15%</span>':G.econ<1?'<span class="badge warn">Bust −15%</span>':'<span class="badge">Steady markets</span>');
+  return `<section class="gauge" aria-label="City unrest"><div class="skywrap">${skyImg()}<div class="skycap">${G.unrest>=8?'The city is burning at the edges.':G.unrest>=5?'Smoke over the east side.':G.martial>0?'Searchlights sweep the streets.':'The city hums along.'}</div></div>
+    <div class="g-body"><div class="g-head"><span class="g-title">City unrest</span><span class="g-num">${G.unrest} / ${TRIG} triggers a riot</span><div class="badges">${b.join('')}</div></div>
+    <div class="cells">${cells}</div></div></section>`;
+}
+function stepperView(){
+  const names=['Income','Acquisition','Negotiation','Execution','City reaction','Upkeep'];
+  let idx=0;
+  if(G.phase==='human')idx={income:0,acq:1,neg:2,exec:3}[G.turn.step];
+  else if(G.phase==='inbox'||G.phase==='city')idx=4;
+  else if(G.phase==='report'||G.phase==='over')idx=5;
+  return `<div class="steps">${names.map((n,i)=>`<span class="step ${i===idx?'on':i<idx?'done':''}">${n}</span>`).join('')}</div>`;
+}
+function lastView(){return UI.last&&UI.last.length?`<div class="last">${UI.last.map(x=>'<p>'+esc(x)+'</p>').join('')}</div>`:'';}
+
+function slotView(cid,f,mode,t,i){
+  const it=CAT[cid],p=price(f,cid),why=whyNot(f,cid);
+  const disc=(mode==='mkt'&&p!==it.cost)?` <span class="dim" style="text-decoration:line-through">${$m(it.cost)}</span>`:'';
+  let take='';
+  if(mode==='mkt'){
+    const tw=whyNoTake(f,cid),mil=it.type==='mil';
+    const lab=mil?'Make them defect · needs Might '+absorbNeed(cid):'Take It · −'+takeLoss(f,cid)+' Might';
+    take=`<button class="btn sm" data-act="take" data-cid="${cid}" data-t="${t}" data-i="${i}" ${tw?'disabled':''}>${lab}</button>${tw?`<div class="why" style="color:var(--dim)">${tw}</div>`:''}`;
+  }
+  return `<div class="slot t-${it.type} ${it.type==='act'?'act':''}"><div class="tag">${TYPE_LABEL[it.type]}${it.tier?' · '+TIER[it.tier].name:''}</div><h4>${esc(it.name)}</h4>
+    ${itemStats(it)?`<div class="st">${itemStats(it)}</div>`:''}${it.note?`<p class="bl">${esc(it.note)}</p>`:''}
+    <div class="foot"><span class="price">${$m(p)}${disc}</span><button class="btn sm go" data-act="${mode==='mkt'?'buy':'buysvc'}" data-cid="${cid}" data-t="${t}" data-i="${i}" ${why?'disabled':''}>Buy</button></div>
+    ${mode==='act'?`<div class="note">In your hand: ${f.hand.filter(c=>c.id===cid).length}</div>`:''}${take}${why?`<div class="why">${why}</div>`:''}</div>`;
+}
+function incomeView(f){
+  const c=incomeCalc(f),fees=feesDue(f);
+  const pol=[['fair','Fair wages','−10% income, +1 brand each round.'],['standard','Standard','Business as usual.'],['exploit','Exploit','+35% income. Each hidden round raises the odds of an exposé (+2 Unrest).']];
+  const svcs=f.assets.filter(a=>a.type==='svc'&&a.cid!=='charter');
+  return `<div class="panel"><h2>Round ${G.round} · Income</h2>
+  <p class="lede">Set how you run your operations, then collect.${G.unrestRound?' <b class="neg">The city is in UNREST: income is halved this round. Upkeep is unchanged.</b>':''}</p>
+  <h3>Labor policy</h3>
+  <div class="choices">${pol.map(x=>`<button class="choice ${f.stance===x[0]?'sel':''}" data-act="policy" data-v="${x[0]}"><b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}</div>
+  ${svcs.length?`<h3>Public services</h3><div class="choices">${svcs.map(a=>`<div class="choice" style="cursor:default"><b>${esc(a.name)}</b>
+     <span>You earn about ${$m(svcYield(f,a))} a round in city contracts, and every other firm pays you ${$m(K(a.mode==='squeeze'?2:1))}. ${a.mode==='squeeze'?'Squeezing: double contracts, 40% failure risk each round.':'Reliable: costs '+$m(K(1))+' upkeep, builds brand, low failure risk.'}</span>
+     <div class="actions"><button class="btn sm ${a.mode==='reliable'?'go':''}" data-act="svcmode" data-uid="${a.uid}" data-v="reliable">Reliable</button><button class="btn sm ${a.mode==='squeeze'?'hot':''}" data-act="svcmode" data-uid="${a.uid}" data-v="squeeze">Squeeze</button></div></div>`).join('')}</div>`:''}
+  <h3>Projected income</h3>
+  <div class="rows"><div class="row"><span>Operations</span><span class="v">${$m(c.base)}</span></div>
+  ${c.rows.map(r=>`<div class="row"><span>${r[0]}</span><span class="v ${r[1]>0?'pos':'neg'}">${r[1]>0?'+':''}${Math.round(r[1]*100)}%</span></div>`).join('')}
+  ${c.svc?`<div class="row"><span>Public service contracts</span><span class="v pos">+${$m(c.svc)}</span></div>`:''}
+  ${fees?`<div class="row"><span>Service fees you pay</span><span class="v neg">−${$m(fees)}</span></div>`:''}
+  <div class="row"><b>Total</b><span class="v"><b>${$m(c.total)}</b></span></div></div>
+  <div class="footer-actions"><button class="btn go" data-act="collect">Collect income</button></div></div>`;
+}
+function acqView(f){
+  const nw=netWorth(f);
+  let tier=UI.tier;
+  if(!tier||nw<TIER[tier].unlock){tier=1;for(let t=1;t<=4;t++)if(nw>=TIER[t].unlock)tier=t;}
+  UI.tier=tier;
+  const tabs=[1,2,3,4].map(t=>{const lock=nw<TIER[t].unlock;return `<button class="btn sm ${t===tier?'go':''}" data-act="tier" data-t="${t}" ${lock?'disabled':''}>${TIER[t].name}${lock?' · unlocks at '+$m(TIER[t].unlock)+' cap':''}</button>`;}).join('');
+  const sv=AUCTION_IDS.map(cid=>{
+    const o=svcOwner(cid);
+    if(o)return `<div class="slot t-svc"><div class="tag">Public service</div><h4>${esc(CAT[cid].name)}</h4><p class="bl">Owned by <b class="c${o.f.color}">${esc(o.f.name)}</b> (${o.a.mode}).</p></div>`;
+    return slotView(cid,f,'svc',0,0);
+  }).join('');
+  const bm=ACT_IDS.map(cid=>slotView(cid,f,'act',0,0)).join('');
+  return `<div class="panel"><h2>Acquisition</h2>
+  <p class="lede">You have ${$m(f.cash)}, market cap ${$m(nw)}, and ${SLOTS()-spaceUsed(f)} building slots free. Bigger decks unlock as your market cap grows. When your slots are full, sell the small stuff and trade up. The last card on every board is always a security asset.</p>
+  <p class="note"><b>Take It</b> costs no money. It costs Might, more for pricier assets and less the more Might you have. Lost troops are gone for good until you hire more guns (Execution) at the price of the tier you lost them in. It makes the news and rivals trust you less. Security assets cannot be stormed: if your Might is overwhelming, their crews defect to you and you pay their upkeep. One per turn.</p>
+  <h3>Contracts board</h3>
+  <div class="actions" style="margin:0 0 8px">${tabs}</div>
+  <div class="market">${G.market[tier].map((cid,i)=>slotView(cid,f,'mkt',tier,i)).join('')}</div>
+  <h3>Black market · your hand ${f.hand.length}/5${f.hand.length?' ('+esc(f.hand.map(c=>c.name).join(', '))+')':''}</h3><div class="market">${bm}</div>
+  <h3>Privatization auction</h3><div class="market">${sv}</div>
+  <p class="note" style="margin-top:10px">You can sell any asset from your company panel for 60% of cost.</p>
+  <div class="footer-actions"><button class="btn go" data-act="next">Done buying → Negotiation</button></div></div>`;
+}
+function negView(f){
+  const ais=alive().filter(x=>!x.human);
+  return `<div class="panel"><h2>Negotiation</h2>
+  <p class="lede">Every firm can deal with every other firm. Rivals judge offers by their own interest and by how you have treated them. Attack someone and expect worse prices.</p>
+  ${ais.map(a=>`<div class="firm"><div class="who">${firmAv(a,52)}<div style="min-width:0;flex:1"><div class="nm"><b class="c${a.color}">${esc(a.name)}</b><span class="sub">${STR[a.str].name} · ${$m(a.cash)} · Might ${might(a)} · Trust ${a.trust>0?'+':''}${a.trust}</span></div><div class="sub">CEO ${esc(ceoName(a.name+'#'+a.id))}</div></div></div></div>`).join('')}
+  <h3>Propose a deal</h3>
+  <div class="actions"><button class="btn" data-act="deal" data-t="sell">Sell an asset</button><button class="btn" data-act="deal" data-t="buy">Buy an asset</button><button class="btn" data-act="deal" data-t="protect">Buy protection</button><button class="btn" data-act="deal" data-t="jv">Joint venture</button><button class="btn" data-act="deal" data-t="martial">Hire martial law</button></div>
+  <p class="note" style="margin-top:10px">Burying a scandal is negotiated in the City Reaction phase, where you can ask rivals to split the bill.</p>
+  <div class="footer-actions"><button class="btn go" data-act="next">Done negotiating → Execution</button></div></div>`;
+}
+function execView(f){
+  const crooks=G.crooks.filter(c=>!c.out);
+  return `<div class="panel"><h2>Execution</h2>
+  <p class="lede">Play cards, run campaigns, lean on the Crook Companies. Everything you do in public can show up in the City Reaction.</p>
+  <h3>Corporate actions</h3>
+  <div class="actions"><button class="btn" data-act="campaign" ${f.campaigned||f.cash<K(4)?'disabled':''}>Ad campaign · ${$m(K(4))}</button>
+  <button class="btn" data-act="martial" ${G.martial>0||might(f)<6||f.cash<K(5)?'disabled':''}>Martial law · ${$m(K(5))} · needs Might 6</button>
+  ${f.drain>0?`<button class="btn" data-act="hire" ${f.cash<hireCost(f)?'disabled':''}>Hire guns · +1 Might · ${$m(hireCost(f))} (${f.drain} lost)</button>`:''}</div>
+  <h3>Your hand (${f.hand.length}/5)</h3>
+  ${f.hand.length?`<div class="actions">${f.hand.map(c=>`<button class="btn go" data-act="card" data-uid="${c.uid}">${esc(c.name)}</button>`).join('')}</div>`:'<p class="note">No action cards. Buy some in Acquisition.</p>'}
+  <h3>Crook Companies</h3>
+  ${crooks.length?crooks.map(c=>{
+    const bo=buyoutCost(f,c),pt=partnerCost(f,c);
+    return `<div class="firm"><div class="who">${crookAv(c,52)}<div style="min-width:0;flex:1"><div class="nm"><b>${esc(c.name)}</b><span class="sub">Might ${c.might} · holds ${esc(c.assets.map(a=>a.name).join(', ')||'nothing')}</span></div>
+    <div class="sub">${c.partner!=null?'Partner: '+esc(F(c.partner).name):'No partner'}${c.invest&&c.invest[f.id]?' · your stake '+$m(c.invest[f.id]):''}</div></div></div>
+    <div class="actions"><button class="btn sm" data-act="cdeal" data-k="partner" data-id="${c.id}" ${c.partner!=null||f.cash<pt?'disabled':''}>Partner · ${$m(pt)}</button>
+    <button class="btn sm" data-act="cdeal" data-k="buy" data-id="${c.id}" ${f.cash<bo||spaceUsed(f)+c.assets.length>SLOTS()?'disabled':''}>Buy out · ${$m(bo)}</button>
+    <button class="btn sm" data-act="cdeal" data-k="scare" data-id="${c.id}">Intimidate</button>
+    ${c.partner===f.id?`<button class="btn sm go" data-act="cdeal" data-k="invest" data-id="${c.id}" ${f.cash<Math.max(K(8),Math.round(netWorth(f)*.02))?'disabled':''}>Invest · ${$m(Math.max(K(8),Math.round(netWorth(f)*.02)))}</button>`:''}</div></div>`;
+  }).join(''):'<p class="note">No Crook Companies left.</p>'}
+  <div class="footer-actions"><button class="btn go" data-act="next">End turn</button></div></div>`;
+}
+function inboxView(){
+  return `<div class="panel"><h2>Back-channel offers</h2><p class="lede">While you weren't looking, rivals made offers.</p>
+  ${lastView()}
+  ${G.inbox.map(o=>`<div class="event" style="border-color:var(--c2);background:rgba(165,140,240,.08)"><div class="who">${firmAv(F(o.from),64)}<div><b class="c${F(o.from).color}">${esc(F(o.from).name)}</b><div class="sub">CEO ${esc(ceoName(F(o.from).name+'#'+o.from))} is on the line</div></div></div><p style="margin:4px 0 0">${esc(o.text)}</p>
+  <div class="actions"><button class="btn go" data-act="offer" data-id="${o.id}" data-v="1">Accept</button><button class="btn" data-act="offer" data-id="${o.id}" data-v="0">Decline</button></div></div>`).join('')}</div>`;
+}
+function cityView(){
+  const ev=G.ask,p=me();
+  if(!ev)return `<div class="panel"><h2>City reaction</h2><p class="lede">Resolving…</p></div>`;
+  const cost=effCost(ev,p);
+  const mine=ev.cul===p.id;
+  return `<div class="panel"><h2>City reaction</h2>
+  <p class="lede">${G.cityQueue.length} item${G.cityQueue.length===1?'':'s'} left. Unrest is at ${G.unrest}.</p>
+  <div class="event">${(()=>{const c=citizen(ev.title);return `<div class="who" style="align-items:flex-start">${c.av}<div style="min-width:0"><h3>${esc(ev.title)}</h3><div class="sub">Seen by: ${esc(c.role)}</div></div></div>`;})()}<p style="margin:6px 0">${esc(ev.text)}</p>
+  <div class="tk">Unrest +${ev.ticks}${ev.cul!=null?' · blame: '+esc(F(ev.cul).name):''}${ev.tag==='material'?' · real problem, hiding it only delays it':''}</div>
+  <p class="note" style="margin:8px 0 0">${mine?'This one is yours.':'You are not the cause, but you will share the fallout.'} Burying it costs <b>${$m(cost)}</b> for you${adPower(p)?' (ad power already deducted)':''}.</p>
+  <div class="actions"><button class="btn go" data-act="ev" data-v="pay" ${p.cash<cost?'disabled':''}>Pay ${$m(cost)}</button><button class="btn" data-act="ev" data-v="split">Ask rivals to split</button><button class="btn" data-act="ev" data-v="stand">Let it run</button></div></div>
+  ${lastView()}</div>`;
+}
+function reportView(){
+  const rep=G.report.filter(x=>x.t.indexOf('— ')!==0);
+  return `<div class="panel"><h2>Round ${G.round} report</h2>
+  ${rep.length?`<div class="log" style="max-height:260px">${rep.map(x=>`<div class="${x.c}">${esc(x.t)}</div>`).join('')}</div>`:''}
+  <h3>Standings (goal ${$m(G.goal)})</h3>${standings()}
+  <div class="footer-actions"><button class="btn go" data-act="nextround">Start round ${G.round+1}</button></div></div>`;
+}
+function standings(){
+  const mx=Math.max(G.goal*1.1,...G.firms.map(netWorth));
+  return G.firms.slice().sort((a,b)=>netWorth(b)-netWorth(a)).map(f=>`<div class="nwrow"><span class="c${f.color}">${esc(f.name)}${f.out?' (out)':''}</span><div class="track"><i class="bg${f.color}" style="width:${clamp(netWorth(f)/mx*100,0,100)}%"></i><u style="left:${G.goal/mx*100}%"></u></div><span class="mono" style="text-align:right">${$m(netWorth(f))}</span></div>`).join('');
+}
+function overView(){
+  const r=G.result,names=r.winners.map(i=>F(i).name);
+  const won=r.winners.includes(0);
+  return `<div class="panel result"><h2>${won?(r.winners.length>1?'Shared victory':'Victory'):'Game over'}</h2>
+  <p class="lede" style="font-size:17px;color:var(--text)">${r.winners.length?esc(names.join(' and '))+(r.winners.length>1?' are':' is')+' the new face of the city. ':''}${esc(r.reason)}</p>
+  <p class="note">Rounds played: ${G.round} · final unrest ${G.unrest}/${TRIG}</p>
+  <h3>Final market cap (goal ${$m(G.goal)})</h3>${standings()}
+  ${surveyView('endgame')}
+  <div class="footer-actions"><button class="btn go" data-act="again">Play again</button></div></div>`;
+}
+/* ---------- playtest feedback ---------- */
+const FB={kind:'endgame',fun:0,again:'',length:'',confusing:'',best:'',status:'',sent:false};
+function fbChoice(field,opts){return `<div class="choices fbopts">${opts.map(o=>`<button class="choice ${FB[field]===o[0]?'sel':''}" data-act="fb" data-f="${field}" data-v="${o[0]}"><b>${o[1]}</b></button>`).join('')}</div>`;}
+function surveyView(kind){
+  if(FB.kind!==kind)Object.assign(FB,{kind,fun:0,again:'',length:'',confusing:'',best:'',status:'',sent:false,copy:''});
+  if(FB.sent&&FB.kind===kind)return `<div class="event" style="border-color:rgba(111,224,176,.45);background:rgba(111,224,176,.08)"><h3>Thanks. Your feedback is in.</h3><p class="note" style="margin:4px 0 0">${esc(FB.status)}</p></div>`;
+  return `<section class="survey"><h3>${kind==='endgame'?'Help shape the game · 30 seconds':'Quick feedback'}</h3>
+  <label class="fbq">How fun was it?</label>${fbChoice('fun',[['1','1'],['2','2'],['3','3'],['4','4'],['5','5']])}
+  <label class="fbq">Would you play again?</label>${fbChoice('again',[['yes','Yes'],['maybe','Maybe'],['no','No']])}
+  ${kind==='endgame'?`<label class="fbq">How did the length feel?</label>${fbChoice('length',[['short','Too short'],['right','About right'],['long','Too long']])}`:''}
+  <label class="fbq" for="fb-conf">What confused you or felt bad?</label><textarea id="fb-conf" class="field" rows="2" data-field="fb.confusing">${esc(FB.confusing)}</textarea>
+  <label class="fbq" for="fb-best">Best moment, or anything else?</label><textarea id="fb-best" class="field" rows="2" data-field="fb.best">${esc(FB.best)}</textarea>
+  ${FB.status?`<div class="msg" style="margin-top:8px">${esc(FB.status)}</div>`:''}
+  <div class="footer-actions">${FB.status&&FB.copy?'<button class="btn" data-act="fbcopy">Copy my answers</button>':''}<button class="btn go" data-act="fbsend">Send feedback</button></div></section>`;
+}
+function feedbackRecord(){
+  const p=G?me():null,top=G?G.firms.slice().sort((a,b)=>netWorth(b)-netWorth(a))[0]:null;
+  return {at:new Date().toISOString(),kind:FB.kind,fun:+FB.fun||null,again:FB.again||null,length:FB.length||null,
+    confusing:FB.confusing.slice(0,1000),best:FB.best.slice(0,1000),
+    game:G?{version:'v10',strength:p.str,speed:SETUP.speed,mode:G.mode,round:G.round,over:G.phase==='over',
+      won:!!(G.result&&G.result.winners.includes(0)),winnerStrength:G.result&&G.result.winners.length?F(G.result.winners[0]).str:null,
+      reason:G.result?G.result.reason.slice(0,80):null,myCap:Math.round(netWorth(p)),topCap:Math.round(netWorth(top)),
+      unrest:G.unrest,minutes:G.startedAt?Math.round((Date.now()-G.startedAt)/60000):null}:null,
+    screen:(typeof window!=='undefined'&&window.innerWidth)||null};
+}
+let FBDOC=null;
+async function sendFeedback(){
+  if(!FB.fun&&!FB.again&&!FB.confusing.trim()&&!FB.best.trim()){FB.status='Pick at least one answer first.';render();return;}
+  const rec=feedbackRecord();
+  let list=[];try{list=JSON.parse(localStorage.getItem('cc-feedback')||'[]');}catch(e){}
+  list.push(rec);list=list.slice(-20);
+  try{localStorage.setItem('cc-feedback',JSON.stringify(list));}catch(e){}
+  FB.copy=JSON.stringify(rec,null,1);
+  let ok=false;
+  try{
+    if(!FBDOC&&window.claude&&window.claude.use){
+      const db=await window.claude.use('db'),user=await window.claude.use('user');
+      if(db&&user){const id=await user.id();FBDOC=db.collection('feedback').doc(id);}
+    }
+    if(FBDOC){await FBDOC.set({entries:list,updated:rec.at});ok=true;}
+  }catch(e){ok=false;}
+  if(ok){FB.sent=true;FB.status='Sent to the designer. Thank you!';}
+  else FB.status='Could not send from this browser (you may need to be signed in to Claude). Copy your answers and send them to the designer.';
+  render();
+}
+
+function sidePanels(){
+  const p=me();
+  const c=incomeCalc(p);
+  const assetRows=p.assets.map(a=>`<div class="asset ${a.off>0?'off':''}"><div>${esc(a.name)}${a.mode?` <span class="pill">${a.mode}</span>`:''}${a.off>0?` <span class="pill">offline ${a.off}</span>`:''}<small>${esc(itemStats(a)||'—')} · value ${$m(a.cost)}</small></div>
+    ${G.phase==='human'&&G.turn.step==='acq'?`<button class="btn sm" data-act="sell" data-uid="${a.uid}">Sell ${$m(Math.floor(a.cost*.6))}</button>`:''}</div>`).join('');
+  const you=`<section class="panel"><div class="who">${firmAv(p,72)}<div style="min-width:0;flex:1"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h2 class="c0" style="margin:0">${esc(p.name)}</h2><span class="pill">${STR[p.str].name}</span></div><div class="sub">CEO ${esc(ceoName(p.name+'#'+p.id))} (you)</div></div></div>
+  <div class="stats"><div class="stat"><small>Cash</small><b>${$m(p.cash)}</b></div><div class="stat"><small>Market cap</small><b>${$m(netWorth(p))}</b></div><div class="stat"><small>Income</small><b>${$m(c.total)}</b></div><div class="stat"><small>Upkeep</small><b>${$m(upkeepOf(p))}</b></div></div>
+  <div class="stats"><div class="stat"><small>Brand</small><b>${p.brand}</b></div><div class="stat"><small>Might</small><b>${might(p)}</b></div><div class="stat"><small>Detection</small><b>${security(p)}</b></div><div class="stat"><small>Ad power</small><b>${adPower(p)}</b></div></div>
+  <div class="note">${investedOf(p)?'Invested in crews: <b>'+$m(investedOf(p))+'</b> · ':''}${p.loans.length?'Borrowed Might: <b>'+p.loans.map(l=>(l.amt>0?'+':'')+l.amt+' ('+l.rounds+'r)').join(', ')+'</b> · ':''}Policy: <b>${p.stance}</b>${p.pen>0?' · executive loss ('+p.pen+' rounds)':''}${p.tempSec?' · protected ('+p.tempSec.rounds+' rounds)':''}${p.hidden>0&&p.stance==='exploit'?' · exposé risk building':''}</div>
+  <h3>Holdings (${spaceUsed(p)}/${SLOTS()} slots)</h3>${assetRows||'<p class="note">Nothing.</p>'}
+  ${p.hand.length?`<h3>Hand</h3><div class="actions" style="margin-top:0">${p.hand.map(x=>`<span class="pill">${esc(x.name)}</span>`).join('')}</div>`:''}</section>`;
+  const rivals=`<section class="panel"><h3 style="margin-top:0">Rivals</h3>${G.firms.filter(f=>!f.human).map(f=>`<div class="firm ${f.out?'out':''}"><div class="who">${firmAv(f,56)}<div style="min-width:0;flex:1"><div class="nm"><b class="c${f.color}">${esc(f.name)}</b><span class="sub">${STR[f.str].name}</span></div>
+    <div class="sub">CEO ${esc(ceoName(f.name+'#'+f.id))}</div></div></div>
+    <div class="sub">Cash ${$m(f.cash)} · Cap ${$m(netWorth(f))} · Brand ${f.brand} · Might ${might(f)} · Det ${security(f)}</div>
+    <div class="bar"><i class="bg${f.color}" style="width:${clamp(netWorth(f)/G.goal*100,0,100)}%"></i></div></div>`).join('')}</section>`;
+  const city=`<section class="panel"><h3 style="margin-top:0">The city</h3>
+  ${SVC_IDS.map(cid=>{const o=svcOwner(cid);return `<div class="row"><span>${esc(CAT[cid].name)}</span><span class="v">${o?`<span class="c${o.f.color}">${esc(o.f.name)}</span> · ${o.a.mode}`:'<span class="dim">unowned</span>'}</span></div>`;}).join('')}
+  <h3>Crook Companies</h3>
+  ${G.crooks.map(c=>`<div class="row"><span class="who" style="gap:8px">${crookAv(c,34)}${esc(c.name)}${c.out?' <span class="dim">(gone)</span>':''}</span><span class="v">${c.out?'—':'Might '+c.might+(c.partner!=null?' · '+esc(F(c.partner).name):'')}</span></div>`).join('')}</section>`;
+  const lg=`<section class="panel"><h3 style="margin-top:0">Log</h3><div class="log">${G.log.slice(0,60).map(x=>`<div class="${x.c}"><span class="r">R${x.r}</span>${esc(x.t)}</div>`).join('')}</div></section>`;
+  return you+rivals+city+lg;
+}
+function mainPanel(){
+  const f=me();
+  if(G.phase==='over')return overView();
+  if(G.phase==='report')return reportView();
+  if(G.phase==='inbox')return inboxView();
+  if(G.phase==='city')return cityView();
+  const s=G.turn.step;
+  const body=s==='income'?incomeView(f):s==='acq'?acqView(f):s==='neg'?negView(f):execView(f);
+  return lastView()+body;
+}
+function gameView(){
+  return `<header class="top"><div class="wordmark">Complete <span>Capitalism</span></div>
+    <div class="meta"><span>Round ${G.round}/${MAXR}</span><span>·</span><span>Goal ${$m(G.goal)}</span><button class="btn sm" data-act="fbopen">Feedback</button><button class="btn sm" data-act="rules">Rules</button><button class="btn sm" data-act="quit">New game</button></div></header>
+    ${gaugeView()}${stepperView()}
+    <div class="grid"><div class="stack">${mainPanel()}</div><div class="stack">${sidePanels()}</div></div>`;
+}
+
+function modalView(){
+  const m=UI.modal;if(!m)return '';
+  let inner='';
+  if(m.kind==='rules'){
+    inner=`<h2>How it plays</h2><ul>
+    <li><b>Goal.</b> Reach a $1T market cap: cash + asset value + crew stakes + your yearly-style earnings × a multiple (12, plus 0.3 per brand point). Or <b>buy the city</b>: own the Police, Hospital and Water, then buy the $250B City Charter.</li>
+    <li><b>Growth.</b> Building slots start at 9 and grow by 1 every other round, up to 19. Brand cap starts at 10, grows the same way to 20, and media assets raise it further (max 25).</li>
+    <li><b>Your turn.</b> Income → Acquisition → Negotiation → Execution. After every firm has gone, the city reacts.</li>
+    <li><b>Unrest.</b> Bad events push a counter toward 10. At 10 the city riots: everyone rolls a Riot Check for property damage and the next round's income is halved. Brand adds dice. Security and Might add to the roll.</li>
+    <li><b>Campaigns.</b> Ad campaigns can cut Unrest, but together they can only cut 3 per round. A Marketing firm that does it collects a fee from every other firm that can afford it.</li>
+    <li><b>Burying news.</b> Advertising can cancel an event. If the cause is real, it returns next round and cannot be cancelled again. Every event adds at most 1 Unrest, and no more than 3 can land in one round (the third is rare).</li>
+    <li><b>Exploit labor</b> for +35% income, until someone films it. <b>Squeeze services</b> for fees, until they fail.</li>
+    <li><b>Conflict.</b> Assassins, sabotage and raids resolve in one roll with outcome bands. Public violence feeds Unrest.</li>
+    <li><b>Crook Companies</b> grow stronger if ignored. Partner, invest in a partner for 30% of your stake back each round, buy out, intimidate or kill.</li>
+    <li><b>Protection</b> lends you Might for 3 rounds: 1 when you are small, 3, then 8, then 20 as you grow.</li>
+    <li><b>Degradation.</b> Debts force you to sell assets at half price. You only go out when nothing is left.</li></ul>
+    <div class="footer-actions"><button class="btn go" data-act="close">Got it</button></div>`;
+  }else if(m.kind==='feedback'){
+    inner=`<h2>Feedback</h2><p class="note">You're playtesting an early version. Anything helps.</p>${surveyView('midgame')}<div class="footer-actions"><button class="btn" data-act="close">Back to the game</button></div>`;
+  }else if(m.kind==='confirmbuy'){
+    const p=me(),it=CAT[m.cid],have=p.hand.filter(c=>c.id===m.cid).length;
+    inner=`<h2>Buy ${esc(it.name)}?</h2><p>It costs <b>${$m(price(p,m.cid))}</b> and goes into your hand. You already hold <b>${have}</b> of these (${p.hand.length}/5 cards in hand).</p><p class="note">${esc(it.note||'')}</p>
+    <h3 class="mh">What it does</h3><ul>${(ACT_INFO[m.cid]||[]).map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>
+    <div class="footer-actions"><button class="btn" data-act="close">Cancel</button><button class="btn go" data-act="confirmbuy">Buy it</button></div>`;
+  }else if(m.kind==='quit'){
+    inner=`<h2>Abandon this game?</h2><p>Your company will be left to the creditors.</p><div class="footer-actions"><button class="btn" data-act="close">Keep playing</button><button class="btn hot" data-act="again">Abandon</button></div>`;
+  }else if(m.kind==='deal'){
+    const p=me(),ais=alive().filter(f=>!f.human),ai=F(+m.ai);
+    const titles={sell:'Sell an asset',buy:'Buy an asset',protect:'Buy protection',jv:'Joint venture',martial:'Hire martial law'};
+    let body=`<label for="m-ai">Who</label><select id="m-ai" data-field="m.ai" data-render="1">${ais.map(a=>`<option value="${a.id}" ${a.id===+m.ai?'selected':''}>${esc(a.name)} · ${$m(a.cash)}</option>`).join('')}</select>`;
+    if(m.type==='sell')body+=`<label for="m-as">Your asset</label><select id="m-as" data-field="m.asset">${p.assets.map(a=>`<option value="${a.uid}" ${a.uid===+m.asset?'selected':''}>${esc(a.name)} (value ${$m(a.cost)})</option>`).join('')}</select>`;
+    if(m.type==='buy')body+=`<label for="m-as">Their asset</label><select id="m-as" data-field="m.asset">${ai.assets.map(a=>`<option value="${a.uid}" ${a.uid===+m.asset?'selected':''}>${esc(a.name)} (value ${$m(a.cost)})</option>`).join('')}</select>`;
+    if(m.type==='jv'){const jc=jvCost(p,ai);body+=`<p class="note">Each side puts in ${$m(jc)} (4% of the smaller firm's market cap) and owns a stake worth that much, returning 30% (${$m(Math.round(jc*.3))}) per round. It takes a building slot.</p>`;}
+    else{
+      const hint={sell:'You get paid by them.',buy:'You pay them.',protect:protectText(p,ai),martial:'You pay. They need Might 6 and spend '+$m(K(5))+'. Riots wait 2 city reactions.'}[m.type];
+      body+=`<label for="m-pr">Price (in $M; 1000 = $1B)</label><input id="m-pr" type="number" min="1" step="1" data-field="m.price" value="${esc(m.price)}"><p class="note">${hint}</p>`;
+    }
+    inner=`<h2>${titles[m.type]}</h2>${body}${m.msg?`<div class="msg">${esc(m.msg)}</div>`:''}
+    <div class="footer-actions"><button class="btn" data-act="close">Cancel</button><button class="btn go" data-act="dealgo">${m.type==='jv'?'Propose':'Make offer'}</button></div>`;
+  }else if(m.kind==='target'){
+    const p=me(),card=p.hand.find(c=>c.uid===+m.card);
+    if(!card){UI.modal=null;return '';}
+    const foes=alive().filter(f=>!f.human);
+    const crooks=G.crooks.filter(c=>!c.out);
+    const canCrook=card.id!=='sabotage';
+    inner=`<h2>${esc(card.name)}</h2><p class="note">${esc(CAT[card.id].note)}</p><ul>${(ACT_INFO[card.id]||[]).map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>
+    <h3 style="font-family:var(--display);font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)">Firms</h3>
+    ${foes.map(f=>`<div class="target"><div><b class="c${f.color}">${esc(f.name)}</b><div class="note mono">Detection ${security(f)} · Might ${might(f)} · Cap ${$m(netWorth(f))}</div></div><button class="btn sm hot" data-act="strike" data-k="firm" data-id="${f.id}" data-uid="${card.uid}" ${card.id==='raid'&&G.raided&&G.raided[p.id+'>'+f.id]?'disabled':''}>${card.id==='raid'&&G.raided&&G.raided[p.id+'>'+f.id]?'Raided this round':'Strike'}</button></div>`).join('')}
+    ${canCrook&&crooks.length?`<h3 style="font-family:var(--display);font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)">Crook Companies</h3>${crooks.map(c=>`<div class="target"><div><b>${esc(c.name)}</b><div class="note mono">Might ${c.might}</div></div><button class="btn sm hot" data-act="strike" data-k="crook" data-id="${c.id}" data-uid="${card.uid}">Strike</button></div>`).join('')}`:''}
+    <div class="footer-actions"><button class="btn" data-act="close">Cancel</button></div>`;
+  }
+  return `<div class="scrim"><div class="modal" role="dialog" aria-modal="true">${inner}</div></div>`;
+}
+
+function render(){
+  const app=$('#app');
+  app.innerHTML=G?gameView()+modalView():setupView();
+  persist();
+}
+
+/* ---------- saving: this browser, plus the viewer's private cloud slot when available ---------- */
+const SAVE_KEY='complete-capitalism-save-v3';
+const SAVE={doc:null};
+let saveTimer=null;
+function saveSnap(){
+  if(!G||G.phase==='over')return null;
+  const g=JSON.parse(JSON.stringify(G));g.log=g.log.slice(0,60);
+  return {v:1,t:Date.now(),G:g,SETUP:SETUP,tier:UI.tier||null};
+}
+function persist(){clearTimeout(saveTimer);saveTimer=setTimeout(doSave,400);}
+function doSave(){
+  const sn=saveSnap();
+  try{if(sn)localStorage.setItem(SAVE_KEY,JSON.stringify(sn));else localStorage.removeItem(SAVE_KEY);}catch(e){}
+  if(SAVE.doc){
+    try{
+      const r=sn?SAVE.doc.set({json:JSON.stringify(sn),t:sn.t}):SAVE.doc.delete();
+      if(r&&r.catch)r.catch(()=>{});
+    }catch(e){}
+  }
+}
+function applySave(sn){
+  if(!sn||!sn.G||!sn.G.firms)return false;
+  G=sn.G;if(sn.SETUP)SETUP=sn.SETUP;UI={modal:null,last:null,tier:sn.tier||null};return true;
+}
+function loadLocal(){try{const raw=localStorage.getItem(SAVE_KEY);if(raw)return JSON.parse(raw);}catch(e){}return null;}
+async function initCloud(){
+  try{
+    if(!window.claude||!window.claude.use)return;
+    const db=await window.claude.use('db'),user=await window.claude.use('user');
+    if(!db||!user)return;
+    const id=await user.id();
+    SAVE.doc=db.collection('data/users/'+id).doc('cc-save-v3');
+    if(!G){
+      const r=await SAVE.doc.get();
+      const d=r&&typeof r.data==='function'?r.data():r;
+      if(d&&d.json&&!G&&applySave(JSON.parse(d.json)))render();
+    }else doSave();
+  }catch(e){}
+}
+
+/* ---------- input ---------- */
+function act(a,d){
+  const p=G?me():null;
+  switch(a){
+    case 'pick-str':SETUP.strength=d.v;render();break;
+    case 'pick-mode':SETUP.mode=d.v;render();break;
+    case 'pick-speed':SETUP.speed=d.v;render();break;
+    case 'start':startGame();break;
+    case 'rules':UI.modal={kind:'rules'};render();break;
+    case 'quit':UI.modal={kind:'quit'};render();break;
+    case 'again':G=null;UI={modal:null,last:null};Object.assign(FB,{kind:'endgame',fun:0,again:'',length:'',confusing:'',best:'',status:'',sent:false,copy:''});render();break;
+    case 'fb':FB[d.f]=d.v;render();break;
+    case 'fbsend':sendFeedback();break;
+    case 'fbopen':Object.assign(FB,{kind:'midgame',status:'',sent:false});UI.modal={kind:'feedback'};render();break;
+    case 'fbcopy':try{navigator.clipboard.writeText(FB.copy||'').then(()=>{FB.status='Copied. Paste it in a message to the designer.';render();},()=>{});}catch(e){}break;
+    case 'close':UI.modal=null;render();break;
+    case 'policy':p.stance=d.v;render();break;
+    case 'svcmode':{const a2=p.assets.find(x=>x.uid===+d.uid);if(a2)a2.mode=d.v;render();break;}
+    case 'collect':{const t=collectIncome(p);UI.last=[G.unrestRound?'UNREST: income halved. You collect '+$m(t)+'.':'You collect '+$m(t)+'.'];G.turn.step='acq';render();break;}
+    case 'buy':{const r=buyItem(p,d.cid,+d.t,+d.i);UI.last=[r||('Bought '+CAT[d.cid].name+'.')];render();break;}
+    case 'buysvc':{if(CAT[d.cid].type==='act'){UI.modal={kind:'confirmbuy',cid:d.cid};render();break;}const r=buyItem(p,d.cid,null,null);UI.last=[r||(CAT[d.cid].type==='act'?CAT[d.cid].name+' added to your hand.':'You now own the '+CAT[d.cid].name+'.')];render();break;}
+    case 'confirmbuy':{const cid=UI.modal.cid;UI.modal=null;const r=buyItem(p,cid,null,null);const n=p.hand.filter(c=>c.id===cid).length;UI.last=[r||(CAT[cid].name+' added to your hand. You now hold '+n+' ('+p.hand.length+'/5 cards).')];render();break;}
+    case 'take':{const mil=CAT[d.cid].type==='mil';const r=takeItem(p,d.cid,+d.t,+d.i);UI.last=[r||(mil?'The '+CAT[d.cid].name+' defect to you. You now pay their upkeep.':'You took '+CAT[d.cid].name+' by force. Those troops are gone until you hire more guns. It will make the news.')];render();break;}
+    case 'hire':{const c=hireOne(p);if(c){UI.last=['You hire more guns: Might +1 ('+$m(c)+'). '+(p.drain?p.drain+' lost Might left to replace.':'Fully restaffed.')];log(p.name+' hires more guns.');}render();break;}
+    case 'tier':UI.tier=+d.t;render();break;
+    case 'sell':sellAsset(p,+d.uid);render();break;
+    case 'next':{
+      const s=G.turn.step;UI.last=null;
+      if(s==='acq')G.turn.step='neg';else if(s==='neg')G.turn.step='exec';else{endTurn();return;}
+      render();break;}
+    case 'deal':openDeal(d.t);render();break;
+    case 'dealgo':{
+      const r=evalDeal(UI.modal);
+      if(r.ok){UI.last=[r.msg];log(r.msg);UI.modal=null;}else UI.modal.msg=r.msg;
+      render();break;}
+    case 'campaign':UI.last=campaign(p);render();break;
+    case 'martial':UI.last=imposeMartial(p);render();break;
+    case 'card':UI.modal={kind:'target',card:+d.uid};render();break;
+    case 'strike':UI.last=strike(p,+d.uid,d.k,+d.id);UI.modal=null;render();break;
+    case 'cdeal':UI.last=crookDeal(p,d.k,+d.id);render();break;
+    case 'offer':{
+      const i=G.inbox.findIndex(o=>o.id===+d.id);if(i<0)break;
+      const o=G.inbox[i];const res=applyOffer(o,d.v==='1');
+      G.inbox.splice(i,1);UI.last=res;
+      if(!G.inbox.length){UI.last=null;startCity();}else render();
+      break;}
+    case 'ev':{
+      const ev=G.ask;if(!ev)break;
+      if(d.v==='pay'){
+        const cost=effCost(ev,p);
+        if(p.cash>=cost){p.cash-=cost;buryEvent(ev,p.name+' pays '+$m(cost));G.cityQueue.shift();UI.last=null;processCity();}
+      }else if(d.v==='stand'){
+        applyTicks(ev);G.cityQueue.shift();UI.last=null;processCity();
+      }else if(d.v==='split'){
+        const full=effCost(ev,p);
+        const willing=alive().filter(f=>!f.human&&f.cash>=Math.ceil(full/2)+4&&(G.unrest+ev.ticks>=6||Math.random()<.5)&&f.trust>-3);
+        if(!willing.length){UI.last=['Nobody at the table will chip in.'];render();break;}
+        const share=Math.ceil(full/(willing.length+1));
+        const mine=Math.max(1,full-share*willing.length);
+        if(p.cash<mine){UI.last=['You cannot cover your share ('+$m(mine)+').'];render();break;}
+        willing.forEach(w=>{w.cash-=share;});p.cash-=mine;
+        buryEvent(ev,willing.map(w=>w.name).join(', ')+' pay '+$m(share)+' each; you pay '+$m(mine));
+        G.cityQueue.shift();UI.last=null;processCity();
+      }
+      break;}
+    case 'nextround':nextRound();break;
+  }
+}
+function setField(el){
+  const k=el.dataset.field;
+  if(k==='s.name'){SETUP.name=el.value;return;}
+  if(k==='fb.confusing'){FB.confusing=el.value;return;}
+  if(k==='fb.best'){FB.best=el.value;return;}
+  if(k.startsWith('m.')&&UI.modal){
+    const key=k.slice(2);UI.modal[key]=el.value;
+    if(key==='ai')initDeal();
+    if(key==='asset'&&UI.modal.type==='sell'){const a=me().assets.find(x=>x.uid===+el.value);if(a)UI.modal.price=Math.floor(a.cost*.8);}
+    if(key==='asset'&&UI.modal.type==='buy'){const a=F(+UI.modal.ai).assets.find(x=>x.uid===+el.value);if(a)UI.modal.price=Math.ceil(a.cost*1.4);}
+  }
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');
+  if(!el||el.disabled)return;
+  act(el.dataset.act,el.dataset);
+});
+document.addEventListener('input',e=>{const el=e.target.closest('[data-field]');if(el&&(el.tagName==='INPUT'||el.tagName==='TEXTAREA'))setField(el);});
+document.addEventListener('change',e=>{
+  const el=e.target.closest('[data-field]');if(!el)return;
+  setField(el);
+  if(el.dataset.render||(el.tagName==='SELECT'&&UI.modal&&UI.modal.kind==='deal'))render();
+});
+
+window.__cc={fmt:f=>$m(netWorth(f))+" inc "+$m(incomeCalc(f).total)+" cash "+$m(f.cash)+" n"+f.assets.length+" up "+$m(upkeepOf(f))+" b"+f.brand,endTurn,start:startGame,get G(){return G;},act,aiTurn,startCity,render,SETUP};
+window.claude?.hot?.snapshot?.(()=>({G,SETUP}));
+document.addEventListener('visibilitychange',()=>{try{if(document.visibilityState==='hidden')doSave();}catch(e){}});
+if(window.addEventListener)window.addEventListener('pagehide',()=>{try{doSave();}catch(e){}});
+const boot=d=>{if(d&&d.SETUP)SETUP=d.SETUP;if(d&&d.G)G=d.G;else{const sn=loadLocal();if(sn)applySave(sn);}render();initCloud();};
+if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data??{});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "complete-capitalism",
+  "version": "0.10.1",
+  "private": true,
+  "description": "Complete Capitalism: a dark, satirical corporate strategy game. Single-file HTML prototype.",
+  "scripts": {
+    "test": "node tools/smoke.js",
+    "sim": "node tools/sim.js 30",
+    "sim:quick": "node tools/sim.js 9 standard",
+    "serve": "npx http-server . -p 8080 -c-1"
+  }
+}
